@@ -1,0 +1,167 @@
+/* ── Gifting Banner ── */
+.gifting-section {
+  padding: 72px 0;
+  background: linear-gradient(135deg, #1a0000 0%, #3d0000 60%, #6b0000 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.gifting-section::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(228,190,94,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) { .gifting-section { padding: 48px 0; } }
+
+.gifting-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .gifting-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* Text */
+.gifting-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e4be5e;
+  margin-bottom: 16px;
+}
+
+.gifting-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: white;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.gifting-accent { color: #e4be5e; }
+
+.gifting-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 24px;
+  max-width: 440px;
+}
+
+.gifting-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gifting-features li {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+}
+
+.gifting-cta {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #e4be5e;
+  color: #1a0000;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gifting-cta:hover {
+  background: #d4a017;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(228,190,94,0.4);
+}
+
+/* Visual */
+.gifting-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.gift-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(228,190,94,0.25);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-weight: 600;
+  transition: transform 0.3s;
+}
+
+.gift-card:hover { transform: scale(1.05); }
+
+.gift-card-main {
+  width: 180px;
+  height: 180px;
+  font-size: 0.95rem;
+  border: 1.5px solid rgba(228,190,94,0.4);
+}
+
+.gift-card-icon { font-size: 2.5rem; }
+.gift-card-label { font-size: 1.1rem; font-weight: 700; color: #e4be5e; }
+.gift-card-sub { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+.gift-card-float-1,
+.gift-card-float-2,
+.gift-card-float-3 {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  font-size: 0.72rem;
+  font-size: 1.5rem;
+}
+
+.gift-card-float-1 { top: 0; right: 20px; animation: floatY 3s ease-in-out infinite; }
+.gift-card-float-2 { bottom: 0; left: 0; animation: floatY 3.5s ease-in-out infinite 0.5s; }
+.gift-card-float-3 { top: 30px; left: 40px; animation: floatY 4s ease-in-out infinite 1s; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.realistic-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+}
+
+.gift-card-float-1 span:last-child,
+.gift-card-float-2 span:last-child,
+.gift-card-float-3 span:last-child { font-size: 0.7rem; }
+
+.gifting-ornament {
+  position: absolute;
+  bottom: 0; right: 0;
+  font-size: 5rem;
+  color: rgba(228,190,94,0.08);
+  pointer-events: none;
+}

@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════
+   HERO 3D — PREMIUM LUXURY STYLING
+══════════════════════════════════════════════ */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 700px;
+    background: radial-gradient(circle at 70% 50%, #ffffff 0%, #fdf8f4 50%, #faf5ee 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero-text-overlay {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 650px;
+    pointer-events: auto;
+    padding-left: 20px;
+    animation: slideInLeft 1s var(--ease-out) forwards;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.eyebrow-line {
+    width: 30px;
+    height: 1.5px;
+    background: var(--primary);
+    opacity: 0.3;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    line-height: 1;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+.text-highlight {
+    display: inline-block; /* Changed from block to inline-block */
+    color: var(--primary);
+    font-style: italic;
+    font-weight: 600;
+    position: relative;
+}
+
+/* Red line fix - make it a subtle underline instead of a long streak */
+.text-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    opacity: 0.2;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 16px 40px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s var(--ease-bounce);
+    box-shadow: var(--shadow-red);
+}
+
+.hero-btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(194,0,0,0.3);
+}
+
+.hero-btn-outline {
+    border: 1.5px solid var(--text-primary);
+    padding: 16px 40px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.hero-btn-outline:hover {
+    background: var(--text-primary);
+    color: white;
+}
+
+/* Canvas Wrapper */
+.canvas-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(1.1); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 1024px) {
+    .hero-title { font-size: 4rem; }
+    .canvas-wrapper { width: 50%; }
+}
+
+@media (max-width: 768px) {
+    .hero-section { height: auto; padding: 120px 0 60px; flex-direction: column; text-align: center; }
+    .hero-content { padding: 0; margin-bottom: 60px; display: flex; flex-direction: column; align-items: center; }
+    .hero-title { font-size: 3.5rem; }
+    .canvas-wrapper { position: relative; width: 100%; height: 400px; }
+    .hero-cta-group { justify-content: center; }
+}

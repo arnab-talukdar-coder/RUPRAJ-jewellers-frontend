@@ -1,0 +1,155 @@
+/* ══════════════════════════════════════════════
+   PROMISES — PREMIUM REDESIGN
+══════════════════════════════════════════════ */
+
+/* ── Ticker Strip ── */
+.promises-ticker {
+    background: linear-gradient(90deg, #c20000, #8b0000);
+    color: white;
+    padding: 10px 0;
+    overflow: hidden;
+    display: flex;
+    white-space: nowrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 4px 12px rgba(194,0,0,0.15);
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    animation: scroll-ticker 35s linear infinite;
+}
+
+.ticker-track:hover {
+    animation-play-state: paused;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 0 20px;
+}
+
+.ticker-sep {
+    margin-left: 40px;
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+}
+
+@keyframes scroll-ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+
+.promises-section {
+    padding: 100px 24px;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    margin: 80px auto;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+}
+
+.promises-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.promises-title {
+    font-size: 2.8rem;
+    color: var(--text-primary);
+    margin: 10px 0;
+}
+
+.promises-subtitle {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ── Grid ── */
+.promises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.promise-card {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: var(--radius-lg);
+    transition: all var(--duration-base) var(--ease-out);
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.promise-card:hover {
+    background: var(--bg-warm);
+    border-color: var(--border-light);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.promise-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 20px;
+    color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transition: all 0.4s var(--ease-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.promise-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0.05;
+}
+
+.promise-card:hover .promise-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+
+.promise-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.promise-card:hover .promise-name {
+    color: var(--primary);
+}
+
+.promise-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .promises-section { padding: 60px 20px; margin: 40px auto; }
+    .promises-title { font-size: 2.2rem; }
+    .promises-grid { gap: 20px; }
+}

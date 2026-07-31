@@ -1,0 +1,193 @@
+/* ══════════════════════════════════════════════
+   SHOP BY BUDGET — PREMIUM REFINEMENT
+══════════════════════════════════════════════ */
+
+.shop-by-budget-section {
+    padding: 120px 0;
+    position: relative;
+    background-color: var(--bg-warm);
+    overflow: hidden;
+}
+
+.budget-bg-glow {
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(194, 0, 0, 0.04) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.budget-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Left Content ── */
+.budget-text-content {
+    max-width: 450px;
+}
+
+.budget-main-title {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--text-primary);
+    margin: 20px 0;
+}
+
+.text-primary-italic {
+    color: var(--primary);
+    font-style: italic;
+    display: block;
+}
+
+.budget-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.budget-nav-hints {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hint-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hint-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+/* ── Right Cluster ── */
+.budget-visual-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    height: 550px;
+}
+
+.budget-card {
+    position: relative;
+    display: block;
+    transition: all 0.6s var(--ease-bounce);
+    cursor: pointer;
+}
+
+.card-small { transform: translateY(80px); width: 200px; z-index: 1; }
+.card-medium { transform: translateY(-40px); width: 240px; z-index: 3; }
+.card-large { transform: translateY(40px); width: 280px; z-index: 2; }
+
+.budget-card:hover {
+    transform: scale(1.1) translateY(0) !important;
+    z-index: 10;
+}
+
+.card-shape {
+    width: 100%;
+    aspect-ratio: 1 / 1.3;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.shape-luxe-1 { clip-path: url(#luxe-shape-1); }
+.shape-luxe-2 { clip-path: url(#luxe-shape-2); }
+.shape-luxe-3 { clip-path: url(#luxe-shape-3); }
+
+.card-shape img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s var(--ease-out);
+}
+
+.budget-card:hover img { transform: scale(1.2); }
+
+/* Glass Overlay */
+.card-info-glass {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: white;
+    width: 80%;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.budget-card:hover .card-info-glass {
+    opacity: 1;
+    bottom: 30px;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.info-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* ── Sparkles ── */
+.budget-sparkle {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.card-sparkle-1 { top: -20px; right: 0; width: 30px; height: 30px; }
+.card-sparkle-2 { bottom: -10px; left: -20px; width: 40px; height: 40px; }
+.card-sparkle-3 { top: 20%; right: -30px; width: 35px; height: 35px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .budget-content-grid { grid-template-columns: 1fr; text-align: center; gap: 80px; }
+    .budget-text-content { max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .budget-visual-cluster { height: auto; padding: 40px 0; }
+    .card-small, .card-medium, .card-large { transform: none !important; width: 30%; }
+}
+
+@media (max-width: 600px) {
+    .budget-visual-cluster { flex-direction: column; gap: 40px; }
+    .card-small, .card-medium, .card-large { width: 280px; }
+}

@@ -1,0 +1,432 @@
+/* ══════════════════════════════════════
+   SHOP BY CATEGORY — RUPRAJ JEWELLERS
+   Grid layout inspired by premium jewellery stores
+   Mobile-first responsive
+══════════════════════════════════════ */
+
+.sbc-section {
+  padding: 72px 0;
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .sbc-section { padding: 48px 0; }
+}
+
+/* ── Header ── */
+.sbc-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.sbc-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 12px 0 10px;
+}
+
+.sbc-subtitle {
+  color: #777;
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Category Grid ── */
+.sbc-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .sbc-category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sbc-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ── Category Card ── */
+.sbc-cat-card {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sbc-cat-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Image wrapper */
+.sbc-cat-img-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.15;
+  background: linear-gradient(135deg, #3d0000 0%, #6b0000 50%, #8a0020 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.35s ease;
+}
+
+.sbc-cat-card:hover .sbc-cat-img-wrap {
+  box-shadow: 0 12px 36px rgba(194, 0, 0, 0.18);
+}
+
+.sbc-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.sbc-cat-card:hover .sbc-cat-img {
+  transform: scale(1.06);
+}
+
+/* Subtle gradient overlay on image for depth */
+.sbc-cat-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+.sbc-cat-card:hover .sbc-cat-img-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(100, 0, 0, 0.12) 100%
+  );
+}
+
+/* Category name under the image */
+.sbc-cat-name {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 1.5px;
+  margin: 14px 0 0;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.sbc-cat-card:hover .sbc-cat-name {
+  color: #c20000;
+}
+
+/* ── View All Card ── */
+.sbc-view-all-card .sbc-cat-img-wrap {
+  display: none; /* No image for this card */
+}
+
+.sbc-view-all-inner {
+  border-radius: 16px;
+  aspect-ratio: 1 / 1.15;
+  background: #fff;
+  border: 2px solid #f0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.sbc-view-all-card:hover .sbc-view-all-inner {
+  border-color: #c20000;
+  box-shadow: 0 12px 36px rgba(194, 0, 0, 0.1);
+}
+
+.sbc-view-all-count {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #c20000;
+  line-height: 1;
+}
+
+.sbc-view-all-label {
+  font-size: 0.88rem;
+  color: #777;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 160px;
+}
+
+.sbc-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #c20000;
+  background: transparent;
+  color: #c20000;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sbc-view-all-btn:hover {
+  background: #c20000;
+  color: white;
+}
+
+/* ── Eyebrow (shared with other sections) ── */
+.cat-header-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c20000;
+}
+
+.eyebrow-line {
+  width: 32px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #c20000, transparent);
+}
+
+/* ── Responsive fine-tuning ── */
+@media (max-width: 480px) {
+  .sbc-cat-name {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+
+  .sbc-view-all-inner {
+    padding: 16px;
+    gap: 6px;
+  }
+
+  .sbc-view-all-count {
+    font-size: 2rem;
+  }
+
+  .sbc-view-all-label {
+    font-size: 0.78rem;
+  }
+
+  .sbc-view-all-btn {
+    padding: 8px 18px;
+    font-size: 0.78rem;
+  }
+}
+
+/* ── Categories Modal ── */
+.sbc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sbc-modal-content {
+  background: #ffffff;
+  width: 100%;
+  max-width: 900px;
+  max-height: 85vh;
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(184, 134, 11, 0.1);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sbc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid #f2ece2;
+  background: #fffbf5;
+}
+
+.sbc-modal-header h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #c20000;
+  margin: 0;
+}
+
+.sbc-modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #888;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.sbc-modal-close:hover {
+  color: #c20000;
+}
+
+.sbc-modal-body {
+  padding: 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sbc-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sbc-modal-section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  border-bottom: 2px solid #e8d9b0;
+  padding-bottom: 8px;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.sbc-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.sbc-modal-card {
+  background: #fffbf5;
+  border: 1px solid #f0e8d5;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sbc-modal-card:hover {
+  border-color: #c20000;
+  box-shadow: 0 6px 18px rgba(194, 0, 0, 0.06);
+}
+
+.sbc-modal-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(240, 232, 213, 0.5);
+  cursor: pointer;
+  background: #fffdfa;
+  transition: all 0.2s;
+}
+
+.sbc-modal-card-header:hover {
+  background: #c20000;
+  color: #ffffff;
+}
+
+.sbc-modal-card-header .tile-icon {
+  font-size: 0.85rem;
+  color: #b8860b;
+}
+
+.sbc-modal-card-header:hover .tile-icon {
+  color: #ffffff;
+}
+
+.sbc-modal-card-header .tile-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.sbc-modal-card-header .arrow-right {
+  margin-left: auto;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.2s ease;
+}
+
+.sbc-modal-card-header:hover .arrow-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sbc-modal-card-links {
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #ffffff;
+  flex-grow: 1;
+}
+
+.sbc-modal-sub-link {
+  font-size: 0.82rem;
+  color: #555;
+  background: #fdfaf5;
+  border: 1px solid #ebdcb9;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.sbc-modal-sub-link:hover {
+  background: #c20000;
+  border-color: #c20000;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .sbc-modal-header { padding: 18px 24px; }
+  .sbc-modal-body { padding: 20px; gap: 20px; }
+  .sbc-modal-grid { grid-template-columns: 1fr; gap: 12px; }
+  .sbc-modal-card-header { padding: 12px 14px; }
+}

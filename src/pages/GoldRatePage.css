@@ -1,0 +1,245 @@
+.gold-rate-page {
+  padding: 20px 40px;
+  background-color: #fdfbf7;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+.gold-rate-page h1 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #8c2131;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+}
+
+/* Controls */
+.rate-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control-group span {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.pill-btn {
+  border: 1px solid #ccc;
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn.active {
+  border-color: #8c2131;
+  color: #8c2131;
+  background: #fdf0f2;
+}
+
+.karat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Chart Area */
+.chart-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  margin-bottom: 40px;
+  height: 400px;
+}
+
+/* Bottom Grid */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+}
+
+@media (max-width: 900px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .gold-rate-page {
+    padding: 15px;
+  }
+
+  .gold-rate-page h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .rate-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-container {
+    padding: 10px;
+    height: 320px;
+    margin-bottom: 30px;
+  }
+}
+
+.grid-section h3 {
+  font-family: 'Playfair Display', serif;
+  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #eee;
+}
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.rate-table th {
+  background: #b54a5c;
+  color: white;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.rate-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.rate-table tr:last-child td {
+  border-bottom: none;
+}
+
+.price-up {
+  color: #28a745;
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 4px;
+}
+
+.price-down {
+  color: #dc3545;
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 4px;
+}
+
+.price-flat {
+  color: #999;
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Calculator */
+.calculator-card {
+  background: #fcf1f3;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.calculator-card h3 {
+  color: #b54a5c;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.calc-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.calc-karat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.calc-karat-grid label {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.calc-btn {
+  background: #c20000;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background 0.3s;
+}
+
+.calc-btn:hover {
+  background: #8c2131;
+}
+
+.calc-result {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.karat-dropdown {
+  padding: 4px 10px;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+  font-size: 0.85rem;
+  outline: none;
+}

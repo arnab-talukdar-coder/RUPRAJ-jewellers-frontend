@@ -1,0 +1,728 @@
+/* PreciousMetalGuide.css */
+
+.precious-metal-guide-page {
+  padding-bottom: 80px;
+  background-color: var(--bg-warm);
+}
+
+/* Hero Section */
+.guide-hero {
+  position: relative;
+  background: linear-gradient(135deg, #1f1212 0%, #110707 100%);
+  padding: 100px 0 80px 0;
+  text-align: center;
+  color: white;
+  border-bottom: 2px solid var(--gold);
+  overflow: hidden;
+}
+
+.guide-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 160, 23, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.guide-hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.guide-hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--border-light);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Intro Section */
+.guide-intro {
+  margin-top: -30px;
+  position: relative;
+  z-index: 10;
+  padding: 0 24px;
+}
+
+.intro-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  background: white;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border-top: 3px solid var(--gold);
+}
+
+.intro-icon-wrapper {
+  background: var(--bg-warm);
+  color: var(--gold-dark);
+  padding: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.intro-text h2 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+}
+
+.intro-text p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Navigation Tabs */
+.guide-navigation {
+  margin-top: 50px;
+  margin-bottom: 40px;
+}
+
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background: var(--bg-cream);
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.guide-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: transparent;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-base) var(--ease-out);
+  text-align: left;
+  border: 1px solid transparent;
+}
+
+.guide-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.guide-tab-btn.active {
+  background: white;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-light);
+  transform: translateY(-2px);
+}
+
+.tab-icon-wrapper {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-text-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tab-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.guide-tab-btn.active .tab-title {
+  color: var(--primary);
+}
+
+/* Tab Contents & Grid Layouts */
+.section-intro {
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 25px;
+}
+
+.section-intro h2 {
+  font-size: 2.2rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  position: relative;
+  display: inline-block;
+}
+
+.section-intro h2::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.section-intro p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 900px;
+}
+
+/* Gold Cards Grid */
+.gold-guide-grid, .silver-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.guide-card {
+  background: white;
+  padding: 35px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-header-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.card-header-icon.gold-accent {
+  background: #fdf5e0;
+  color: var(--gold-dark);
+}
+
+.card-header-icon.silver-accent {
+  background: #f0f4f8;
+  color: #708090;
+}
+
+.guide-card h3 {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.guide-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.guide-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.guide-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--gold-dark);
+  font-size: 0.8rem;
+}
+
+/* Karats Visual Scale */
+.karat-scale-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0 25px 0;
+  background: var(--bg-warm);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.karat-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.karat-bar:hover {
+  transform: translateX(4px);
+}
+
+.karat-bar.k18 {
+  background: linear-gradient(90deg, #b8860b 0%, #d4a017 100%);
+}
+
+.karat-bar.k22 {
+  background: linear-gradient(90deg, #c20000 0%, #e63333 100%);
+}
+
+.karat-bar.k24 {
+  background: linear-gradient(90deg, #1a1a1a 0%, #3a3a3a 100%);
+}
+
+.karat-usage {
+  font-size: 0.78rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.brand-note {
+  font-size: 0.85rem;
+  background: var(--bg-cream);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gold);
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+
+.badge-info {
+  display: inline-block;
+  background: var(--gold-dark);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+/* Color Swatches Grid */
+.color-swatches-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.swatch-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s;
+}
+
+.swatch-item:hover {
+  background-color: var(--bg-warm);
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1);
+  border: 2px solid white;
+}
+
+.swatch.yellow-gold {
+  background: radial-gradient(circle at 30% 30%, #ffd700 0%, #d4a017 80%, #b8860b 100%);
+}
+
+.swatch.white-gold {
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e0e6ed 80%, #b0c4de 100%);
+}
+
+.swatch.rose-gold {
+  background: radial-gradient(circle at 30% 30%, #ffc0cb 0%, #e0a996 70%, #c87a60 100%);
+}
+
+.swatch-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.swatch-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Certificate Feature Card */
+.cert-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  background: var(--bg-warm);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.cert-check-icon {
+  color: #2e7d32;
+  flex-shrink: 0;
+}
+
+.cert-warning {
+  margin-top: 15px;
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+  font-style: italic;
+  background: rgba(194, 0, 0, 0.04);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 3px solid var(--primary);
+}
+
+/* Silver Comp Layout */
+.silver-composition-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.composition-bar {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: white;
+}
+
+.composition-bar.pure-silver {
+  background: linear-gradient(90deg, #708090, #9eb0c2);
+  width: 92.5%;
+}
+
+.composition-bar.copper-alloy {
+  background: linear-gradient(90deg, #d2691e, #ff8c00);
+  width: 35%; /* representational but clear */
+  margin-left: auto;
+}
+
+.composition-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.silver-highlight-card {
+  grid-column: span 2;
+  background: linear-gradient(135deg, white 0%, var(--bg-subtle) 100%);
+  border: 1px solid var(--border);
+}
+
+.warning-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fffdf5;
+  border: 1px solid #f5e7c4;
+  padding: 16px;
+  border-radius: 8px;
+  color: #7a5e13;
+  margin-top: auto;
+}
+
+.warning-icon {
+  color: var(--gold-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warning-note strong {
+  color: #574208;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* Bullions Layout */
+.bullion-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bullion-item-card {
+  display: flex;
+  align-items: stretch;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: transform var(--duration-base) var(--ease-bounce), box-shadow var(--duration-base);
+}
+
+.bullion-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.bullion-icon {
+  width: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.bullion-icon.gold {
+  background: linear-gradient(135deg, #fffcf5 0%, #fdf3d8 100%);
+  border-right: 1px solid #f9ebd1;
+}
+
+.bullion-icon.special-gold {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+  border-right: 1px solid #ffd5d5;
+}
+
+.bullion-icon.silver {
+  background: linear-gradient(135deg, #f7f9fa 0%, #edf1f3 100%);
+  border-right: 1px solid #e2e8ec;
+}
+
+.bullion-details {
+  padding: 24px 30px;
+  flex-grow: 1;
+}
+
+.bullion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.bullion-header h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0;
+}
+
+.bullion-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.bullion-badge.gold-bg {
+  background: #fdf3d8;
+  color: var(--gold-dark);
+}
+
+.bullion-badge.exclusive-bg {
+  background: #ffe8e8;
+  color: var(--primary);
+}
+
+.bullion-badge.silver-bg {
+  background: #edf1f3;
+  color: #708090;
+}
+
+.bullion-details p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.special-vedhani {
+  border-left: 4px solid var(--primary);
+  background: linear-gradient(to right, #fffcfc, white);
+}
+
+/* Call to Action Grid Section */
+.guide-cta {
+  margin-top: 70px;
+}
+
+.cta-card {
+  position: relative;
+  background: linear-gradient(135deg, #110707 0%, #1f1212 100%);
+  color: white;
+  padding: 50px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--gold);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 5;
+  max-width: 700px;
+}
+
+.cta-content h2 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.cta-content p {
+  color: var(--border-light);
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.whatsapp-btn-guide {
+  display: inline-flex;
+  align-items: center;
+  background: #25d366;
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.25s;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn-guide:hover {
+  transform: translateY(-2px);
+  background: #20ba5a;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.gold-rate-btn-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.gold-rate-btn-guide:hover {
+  color: white;
+}
+
+.cta-badge-ornament {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-size: 10rem;
+  color: rgba(212, 160, 23, 0.05);
+  pointer-events: none;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+/* Responsiveness Media Queries */
+@media (max-width: 992px) {
+  .guide-tabs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gold-guide-grid, .silver-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .silver-highlight-card {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .guide-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .intro-card {
+    flex-direction: column;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  .intro-icon-wrapper {
+    align-self: center;
+  }
+
+  .intro-text h2 {
+    text-align: center;
+  }
+
+  .intro-text p {
+    font-size: 0.95rem;
+  }
+
+  .section-intro h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-card {
+    padding: 35px;
+  }
+
+  .cta-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .whatsapp-btn-guide {
+    width: 100%;
+    justify-content: center;
+  }
+}
