@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { X, Mail, Lock, User, ArrowRight } from 'lucide-react';
+import { X, Mail, Lock, User, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './AuthModal.css';
 
-const AuthModal = ({ isOpen, onClose }) => {
-    const [isLogin, setIsLogin] = useState(true);
+const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
+    const [isLogin, setIsLogin] = useState(initialMode !== 'register');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -17,6 +19,22 @@ const AuthModal = ({ isOpen, onClose }) => {
     const [closing, setClosing] = useState(false);
     const { login, register } = useAuth();
     const navigate = useNavigate();
+
+    // Always reset modal state to Login mode whenever opened
+    React.useEffect(() => {
+        if (isOpen) {
+            setIsLogin(initialMode !== 'register');
+            setError('');
+            setShowPassword(false);
+            setShowConfirmPassword(false);
+            setFormData({
+                name: '',
+                email: '',
+                password: '',
+                confirmPassword: ''
+            });
+        }
+    }, [isOpen, initialMode]);
 
     if (!isOpen) return null;
 
@@ -115,28 +133,50 @@ const AuthModal = ({ isOpen, onClose }) => {
                         </div>
                         <div className="form-group">
                             <label><Lock size={16} /> Password</label>
-                            <input
-                                className="form-input"
-                                type="password"
-                                name="password"
-                                placeholder="Enter password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                required
-                            />
+                            <div className="password-input-wrapper">
+                                <input
+                                    className="form-input"
+                                    type={showPassword ? 'text' : 'password'}
+                                    name="password"
+                                    placeholder="Enter password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    className="password-toggle-btn"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    tabIndex={-1}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                >
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                         </div>
                         {!isLogin && (
                             <div className="form-group">
                                 <label><Lock size={16} /> Confirm Password</label>
-                                <input
-                                    className="form-input"
-                                    type="password"
-                                    name="confirmPassword"
-                                    placeholder="Confirm your password"
-                                    value={formData.confirmPassword}
-                                    onChange={handleChange}
-                                    required
-                                />
+                                <div className="password-input-wrapper">
+                                    <input
+                                        className="form-input"
+                                        type={showConfirmPassword ? 'text' : 'password'}
+                                        name="confirmPassword"
+                                        placeholder="Confirm your password"
+                                        value={formData.confirmPassword}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                    <button
+                                        type="button"
+                                        className="password-toggle-btn"
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        tabIndex={-1}
+                                        aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                                    >
+                                        {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
+                                </div>
                             </div>
                         )}
 

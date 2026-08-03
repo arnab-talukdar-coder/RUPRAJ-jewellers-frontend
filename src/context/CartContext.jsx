@@ -13,12 +13,22 @@ const KARAT_MULTIPLIERS = {
   '9k':   9 / 24,
 };
 
+// Standard default rates (per 10g) in case backend API is connecting/seeding
+const DEFAULT_GOLD_RATES = {
+  '24k': 75000,
+  '22k': 68750,
+  '18k': 56250,
+  '14k': 43750,
+  '9k':  28125,
+  'silver': 950,
+};
+
 export const CartProvider = ({ children }) => {
     const { user } = useAuth();
     const [cart, setCart] = useState(null);
     const [wishlist, setWishlist] = useState([]);
-    const [goldRate, setGoldRate] = useState(null); // Legacy: 22K rate for backward compat
-    const [goldRates, setGoldRates] = useState({}); // All karat rates: { '22k': 152000, ... }
+    const [goldRate, setGoldRate] = useState(68750); // Default: 22K rate
+    const [goldRates, setGoldRates] = useState(DEFAULT_GOLD_RATES); // Default karat rates
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isAuthOpen, setIsAuthOpen] = useState(false);
 
@@ -29,18 +39,18 @@ export const CartProvider = ({ children }) => {
             const data = response.data;
 
             // New multi-karat response: { rate, rates: { '22k': ..., ... } }
-            if (data?.rates && typeof data.rates === 'object') {
-                setGoldRates(data.rates);
+            if (data?.rates && typeof data.rates === 'object' && Object.keys(data.rates).length > 0) {
+                setGoldRates(prev => ({ ...prev, ...data.rates }));
             }
 
             // Legacy: top-level rate (22K)
             const rate = data?.rate ?? data?.goldRate ?? null;
-            if (rate !== null && !isNaN(rate)) {
+            if (rate !== null && !isNaN(rate) && Number(rate) > 0) {
                 setGoldRate(parseFloat(rate));
             }
         } catch (error) {
-            // Backend might not be running — silently fail, leave goldRate as null
-            console.warn('Gold rate unavailable:', error?.response?.status || error.message);
+            // Backend might not be running — keep default gold rates
+            console.warn('Gold rate unavailable, using fallback defaults:', error?.response?.status || error.message);
         }
     }, []);
 
@@ -57,11 +67,11 @@ export const CartProvider = ({ children }) => {
      */
     const getGoldRateForPurity = useCallback((purity) => {
         const key = (purity || '22k').toLowerCase().replace(/\s/g, '');
-        if (goldRates[key] !== undefined) {
+        if (goldRates[key] !== undefined && goldRates[key] > 0) {
             return goldRates[key];
         }
         // Proportional fallback from base rate
-        const baseRate = goldRate || 0;
+        const baseRate = goldRate || DEFAULT_GOLD_RATES['22k'];
         const multiplier = KARAT_MULTIPLIERS[key] ?? KARAT_MULTIPLIERS['22k'];
         const base22kMultiplier = KARAT_MULTIPLIERS['22k'];
         return Math.round((baseRate / base22kMultiplier) * multiplier);

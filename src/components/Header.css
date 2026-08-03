@@ -486,8 +486,8 @@
 .premium-mega-inner {
     display: grid;
     grid-template-columns: 220px 1fr 220px;
-    min-height: 420px;
-    max-height: 72vh;
+    height: 480px;
+    max-height: 75vh;
 }
 
 /* ── LEFT: Category Tabs Sidebar ── */
@@ -498,6 +498,22 @@
     flex-direction: column;
     padding: 24px 0 0;
     overflow-y: auto;
+    min-height: 0;
+    height: 100%;
+}
+
+.mega-tabs-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+.mega-tabs-sidebar::-webkit-scrollbar-track {
+    background: #fafafa;
+}
+.mega-tabs-sidebar::-webkit-scrollbar-thumb {
+    background: #e5d5d5;
+    border-radius: 10px;
+}
+.mega-tabs-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #c20000;
 }
 
 .mobile-quick-links {
@@ -639,9 +655,27 @@
 
 /* ── CENTER: Subcategory Panel ── */
 .mega-panel {
-    padding: 28px 32px;
+    padding: 24px 28px 32px;
     overflow-y: auto;
+    min-height: 0;
+    height: 100%;
     animation: panelFadeIn 0.2s ease;
+    scroll-behavior: smooth;
+}
+
+.mega-panel::-webkit-scrollbar {
+    width: 6px;
+}
+.mega-panel::-webkit-scrollbar-track {
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+.mega-panel::-webkit-scrollbar-thumb {
+    background: #e0b0b0;
+    border-radius: 10px;
+}
+.mega-panel::-webkit-scrollbar-thumb:hover {
+    background: #c20000;
 }
 
 @keyframes panelFadeIn {

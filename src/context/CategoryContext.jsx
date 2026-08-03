@@ -24,7 +24,7 @@ export const CategoryProvider = ({ children }) => {
     const fetchCategories = useCallback(async () => {
         try {
             setLoading(true);
-            const res = await apiClient.get('/categories?tree=true');
+            const res = await apiClient.get(`/categories?tree=true&_t=${Date.now()}`);
             const data = res?.data;
             const tree = Array.isArray(data) ? data 
                        : Array.isArray(data?.data) ? data.data 

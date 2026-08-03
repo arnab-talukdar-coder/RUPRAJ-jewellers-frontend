@@ -27,7 +27,45 @@ const CategoryPage = () => {
   }, [categoryName]);
 
   const currentCategory = useMemo(() => {
-    return allCategories.find(c => c.name?.toLowerCase() === categoryName?.toLowerCase());
+    if (!categoryName) return null;
+    const raw = decodeURIComponent(categoryName).trim().toLowerCase();
+    
+    // 1. Exact match
+    let found = allCategories.find(c => c.name?.trim().toLowerCase() === raw);
+    if (found) return found;
+
+    // 2. Singular / Plural / Spelling Variations
+    const aliases = {
+      'bangles': ['bengle', 'bangle', 'bangles', 'chur', 'bala'],
+      'bengle': ['bangles', 'bangle'],
+      'bangle': ['bengle', 'bangles'],
+      'rings': ['finger ring', 'gents ring', 'ladies ring', 'ring', 'rings'],
+      'ring': ['finger ring', 'gents ring', 'ladies ring', 'ring'],
+      'earrings': ['earring', 'earrings'],
+      'earring': ['earrings', 'earring'],
+      'pendants': ['pendent', 'pendant', 'pendants'],
+      'pendent': ['pendants', 'pendant'],
+      'pendant': ['pendants', 'pendent'],
+      'chains': ['chain', 'chains'],
+      'chain': ['chains', 'chain'],
+      'gifting': ['gifts', 'gift', 'gifting'],
+      'gifts': ['gifting', 'gift', 'gifts'],
+      'gold coins': ['gold coin', 'coin', 'gold coins'],
+      'diamond': ['diamond', 'diamonds'],
+    };
+
+    const targetAliases = aliases[raw] || [];
+    found = allCategories.find(c => {
+      const cNorm = c.name?.trim().toLowerCase();
+      return targetAliases.includes(cNorm);
+    });
+    if (found) return found;
+
+    // 3. Substring matching fallback
+    return allCategories.find(c => {
+      const cNorm = c.name?.trim().toLowerCase();
+      return cNorm && (cNorm.includes(raw) || raw.includes(cNorm));
+    }) || null;
   }, [allCategories, categoryName]);
 
   const activeCategory = currentCategory?.name || categoryName || "Jewellery";
@@ -35,13 +73,23 @@ const CategoryPage = () => {
   const fetchCategoryProducts = async ({ queryKey }) => {
     const [, catName, catId, currentPage] = queryKey;
     let url = `/products?page=${currentPage}&limit=12`;
-    if (catName?.toLowerCase() === 'all') {
+    
+    const decoded = catName ? decodeURIComponent(catName).trim().toLowerCase() : '';
+
+    if (decoded === 'all') {
       // Fetch all products, don't append query filters
+    } else if (decoded === 'new arrivals') {
+      url += `&tag=new_arrival`;
+    } else if (decoded === 'bestsellers' || decoded === 'best sellers') {
+      url += `&tag=bestseller`;
+    } else if (decoded === 'gifting' || decoded === 'gifts') {
+      url += `&tag=gifting`;
     } else if (catId) {
       url += `&categoryId=${catId}`;
     } else if (catName) {
       url += `&search=${encodeURIComponent(catName)}`;
     }
+
     const productsRes = await apiClient.get(url);
     const data = productsRes?.data;
     const list = Array.isArray(data) ? data

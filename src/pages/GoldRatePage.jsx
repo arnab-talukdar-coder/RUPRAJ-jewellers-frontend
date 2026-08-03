@@ -14,7 +14,7 @@ const KARAT_COLORS = {
 };
 
 const GoldRatePage = () => {
-  const { goldRates } = useCart();
+  const { goldRates, getGoldRateForPurity } = useCart();
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
   const [days, setDays] = useState(7);
@@ -74,26 +74,26 @@ const GoldRatePage = () => {
   const calculateTotal = () => {
     const weight = parseFloat(calcWeight);
     const mcPercent = parseFloat(calcMakingCharge) || 0;
-    if (!weight) return;
+    if (!weight || weight <= 0) return;
 
-    // Use Live Rate if available from Context, fallback to last history
+    // Use getGoldRateForPurity from Context so calculation is 100% synchronized with live table
     const key = calcKarat.toLowerCase().replace(' karat', 'k');
-    let ratePer10g = goldRates?.[key];
-    
-    if (!ratePer10g) {
-      const latestDay = history[history.length - 1];
-      ratePer10g = latestDay?.[calcKarat] || 0;
-    }
-    
+    const ratePer10g = getGoldRateForPurity(key);
+
     const ratePer1g = ratePer10g / 10;
     const baseMetalPrice = weight * ratePer1g;
     const makingChargeVal = baseMetalPrice * (mcPercent / 100);
     const subtotal = baseMetalPrice + makingChargeVal;
-    
-    // Add 3% GST (Standard in India for gold jewellery)
-    const total = subtotal + (subtotal * 0.03);
-    
-    setCalcResult(Math.round(total));
+    const gstVal = subtotal * 0.03;
+    const total = subtotal + gstVal;
+
+    setCalcResult({
+      total: Math.round(total),
+      metalValue: Math.round(baseMetalPrice),
+      makingCharges: Math.round(makingChargeVal),
+      gst: Math.round(gstVal),
+      ratePer10g
+    });
   };
 
   return (
@@ -139,9 +139,17 @@ const GoldRatePage = () => {
         </div>
       </div>
 
-      <div className="chart-container">
+      <div className={`chart-container ${(!history || history.length < 2) ? 'empty-chart' : ''}`}>
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '100px 0' }}>Loading chart data...</div>
+          <div className="chart-placeholder">
+            <span>Loading rate trends...</span>
+          </div>
+        ) : (!history || history.length < 2) ? (
+          <div className="chart-placeholder">
+            <span style={{ fontSize: '0.95rem', fontWeight: 500, color: '#666' }}>
+              Historical rate trends will automatically display here as daily rates are updated over time.
+            </span>
+          </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={history} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
@@ -187,13 +195,9 @@ const GoldRatePage = () => {
               <tbody>
                 {[1, 8, 10, 100].map(gram => {
                   const key = todayKarat.toLowerCase().replace(' karat', 'k');
-                  const liveRate = goldRates?.[key];
-                  
-                  const todayRec = history[history.length - 1] || {};
+                  const baseToday10g = getGoldRateForPurity(key);
                   const yestRec = history[history.length - 2] || {};
-                  
-                  const baseToday10g = liveRate || todayRec[todayKarat] || 0;
-                  const baseYest10g = yestRec[todayKarat] || 0;
+                  const baseYest10g = yestRec[todayKarat] || (baseToday10g > 0 ? baseToday10g : 0);
                   
                   const todayRate = (baseToday10g / 10) * gram;
                   const yestRate = (baseYest10g / 10) * gram;
@@ -288,7 +292,31 @@ const GoldRatePage = () => {
             <button className="calc-btn" onClick={calculateTotal}>Calculate</button>
             
             <div className="calc-result">
-              {calcResult ? `₹${calcResult.toLocaleString()}` : '₹ --,--'}
+              {calcResult ? (
+                <div style={{ width: '100%' }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#c20000', marginBottom: '10px' }}>
+                    ₹{calcResult.total.toLocaleString()}
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: '#444', display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px dashed #ddd', paddingTop: '10px', textAlign: 'left' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                      <span>Gold ({calcWeight}g @ ₹{calcResult.ratePer10g.toLocaleString()}/10g):</span>
+                      <strong>₹{calcResult.metalValue.toLocaleString()}</strong>
+                    </div>
+                    {calcResult.makingCharges > 0 && (
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>Making Charges ({calcMakingCharge}%):</span>
+                        <strong>₹{calcResult.makingCharges.toLocaleString()}</strong>
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                      <span>GST (3%):</span>
+                      <strong>₹{calcResult.gst.toLocaleString()}</strong>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                '₹ --,--'
+              )}
             </div>
           </div>
         </div>

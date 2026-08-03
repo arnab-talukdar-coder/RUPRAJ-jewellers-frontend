@@ -67,8 +67,25 @@
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  margin-bottom: 40px;
-  height: 400px;
+  margin-bottom: 24px;
+  height: 340px;
+}
+
+.chart-container.empty-chart {
+  height: auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+  text-align: center;
 }
 
 /* Bottom Grid */

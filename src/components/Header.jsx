@@ -40,7 +40,7 @@ const Header = () => {
     const [activeTab, setActiveTab] = useState(0);
     const [openMobileCategory, setOpenMobileCategory] = useState(null);
     const { user, logout, isAdmin } = useAuth();
-    const { goldRate, goldRates, cart, isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen } = useCart();
+    const { goldRate, goldRates, getGoldRateForPurity, cart, isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen } = useCart();
     const { categoryTree } = useCategories();
     const [isTouch, setIsTouch] = useState(false);
     const navigate = useNavigate();
@@ -123,19 +123,26 @@ const Header = () => {
                             <span className="price-label">Gold Price (10g)</span>
                             <div className="price-badge">
                                 <span className="karat">22 K</span>
-                                <span className="price-value">₹ {goldRate?.toLocaleString('en-IN') || '---'}</span>
+                                <span className="price-value">₹ {(goldRate || getGoldRateForPurity('22k')).toLocaleString('en-IN')}</span>
                             </div>
                         </div>
                         {/* Dropdown panel */}
                         <div className="gold-rates-dropdown">
                             <div className="gold-rates-dropdown-header">
-                                <span>✦</span> Live Gold Rates (per 10g)
+                                <span>✦</span> Live Metal Rates (per 10g)
                             </div>
                             <div className="gold-rates-list">
-                                {[{ k: '24k', label: '24K' }, { k: '22k', label: '22K' }, { k: '18k', label: '18K' }, { k: '14k', label: '14K' }, { k: '9k', label: '9K' }].map(({ k, label }) => (
+                                {[
+                                    { k: '24k', label: '24K Gold' },
+                                    { k: '22k', label: '22K Gold' },
+                                    { k: '18k', label: '18K Gold' },
+                                    { k: '14k', label: '14K Gold' },
+                                    { k: '9k',  label: '9K Gold' },
+                                    { k: 'silver', label: 'Silver (10g)' }
+                                ].map(({ k, label }) => (
                                     <div key={k} className="gold-rate-row">
                                         <span className="gr-karat">{label}</span>
-                                        <span className="gr-value">₹ {(goldRates[k] || 0).toLocaleString('en-IN')}</span>
+                                        <span className="gr-value">₹ {(goldRates[k] || (k === 'silver' ? 950 : getGoldRateForPurity(k))).toLocaleString('en-IN')}</span>
                                     </div>
                                 ))}
                             </div>

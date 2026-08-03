@@ -54,7 +54,7 @@ const CategoryModal = ({ category, allCats, onClose, onSaved }) => {
             } else {
                 await apiClient.post('/categories', payload);
             }
-            onSaved();
+            if (onSaved) await onSaved();
             onClose();
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to save category');
@@ -183,7 +183,7 @@ const ProductModal = ({ product, categories, onClose, onSaved }) => {
                     headers: { 'Content-Type': 'multipart/form-data' }
                 });
             }
-            onSaved();
+            if (onSaved) await onSaved();
             onClose();
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to save product');
@@ -374,13 +374,14 @@ const AdminDashboard = () => {
     const [loading, setLoading] = useState(false);
     const [stats, setStats] = useState({ products: 0, categories: 0, orders: 0 });
 
-    // Multi-karat rate editor state
+    // Multi-karat & metal rate editor state
     const KARAT_LABELS = [
         { key: '24k', label: '24 Karat (Pure Gold)', color: '#FFD700' },
-        { key: '22k', label: '22 Karat (Standard)', color: '#FFC107' },
-        { key: '18k', label: '18 Karat', color: '#FF9800' },
-        { key: '14k', label: '14 Karat', color: '#FF7043' },
-        { key: '9k',  label: '9 Karat', color: '#BDBDBD' },
+        { key: '22k', label: '22 Karat (Standard Gold)', color: '#FFC107' },
+        { key: '18k', label: '18 Karat Gold', color: '#FF9800' },
+        { key: '14k', label: '14 Karat Gold', color: '#FF7043' },
+        { key: '9k',  label: '9 Karat Gold', color: '#BDBDBD' },
+        { key: 'silver', label: 'Silver (Fine 999 / 10g)', color: '#C0C0C0' },
     ];
     const [rateInputs, setRateInputs] = useState({});
     const [savingRates, setSavingRates] = useState(false);
@@ -514,7 +515,10 @@ const AdminDashboard = () => {
                     category={editCat}
                     allCats={flatCats}
                     onClose={() => { setCatModal(false); setEditCat(null); }}
-                    onSaved={fetchCategories}
+                    onSaved={async () => {
+                        showToast(`Category ${editCat ? 'updated' : 'added'} successfully!`, 'success');
+                        await fetchCategories();
+                    }}
                 />
             )}
 
@@ -524,7 +528,10 @@ const AdminDashboard = () => {
                     product={editProduct}
                     categories={flatCats}
                     onClose={() => { setProductModal(false); setEditProduct(null); }}
-                    onSaved={fetchProducts}
+                    onSaved={async () => {
+                        showToast(`Product ${editProduct ? 'updated' : 'added'} successfully!`, 'success');
+                        await fetchProducts();
+                    }}
                 />
             )}
 
