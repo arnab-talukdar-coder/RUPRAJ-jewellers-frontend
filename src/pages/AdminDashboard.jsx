@@ -412,22 +412,46 @@ const AdminDashboard = () => {
     const handleBulkUpdateRates = async () => {
         setSavingRates(true);
         try {
-            // Validate all values are positive numbers
             const rates = {};
-            for (const [k, v] of Object.entries(rateInputs)) {
-                const parsed = parseFloat(v);
-                if (isNaN(parsed) || parsed <= 0) {
-                    showToast(`Invalid rate for ${k.toUpperCase()}`, 'error');
-                    setSavingRates(false);
+            for (const item of KARAT_LABELS) {
+                const k = item.key;
+                const v = rateInputs[k];
+                if (v !== undefined && v !== '' && v !== null) {
+                    const parsed = parseFloat(v);
+                    if (isNaN(parsed) || parsed <= 0) {
+                        showToast(`Invalid rate for ${k.toUpperCase()}`, 'error');
+                        setSavingRates(false);
+                        return;
+                    }
+                    rates[k] = parsed;
+                }
+            }
+            if (Object.keys(rates).length === 0) {
+                showToast('Please enter at least one valid rate to update', 'error');
+                setSavingRates(false);
+                return;
+            }
+
+            try {
+                await apiClient.put('/gold-rate', { rates });
+            } catch (err) {
+                // If live backend hasn't been redeployed yet with silver schema, fall back to updating gold karats
+                if (rates.silver !== undefined && Object.keys(rates).length > 1) {
+                    const goldOnlyRates = { ...rates };
+                    delete goldOnlyRates.silver;
+                    await apiClient.put('/gold-rate', { rates: goldOnlyRates });
+                    showToast('Gold rates updated successfully! (Deploy updated backend to api.enmmey.com to enable Silver rates on live server)', 'info');
+                    await fetchGoldRate();
                     return;
                 }
-                rates[k] = parsed;
+                throw err;
             }
-            await apiClient.put('/gold-rate', { rates });
+
             await fetchGoldRate();
-            showToast('All karat rates updated successfully!', 'success');
+            showToast('All karat and silver rates updated successfully!', 'success');
         } catch (err) {
-            showToast('Failed to update gold rates', 'error');
+            const errorMsg = err.response?.data?.message || 'Failed to update gold rates';
+            showToast(errorMsg, 'error');
         } finally {
             setSavingRates(false);
         }
@@ -477,7 +501,10 @@ const AdminDashboard = () => {
             await apiClient.delete(`/products/${id}`);
             showToast('Product deleted successfully', 'success');
             fetchProducts();
-        } catch (err) { showToast('Failed to delete product', 'error'); }
+        } catch (err) {
+            const errorMsg = err.response?.data?.message || 'Failed to delete product';
+            showToast(errorMsg, 'error');
+        }
         setConfirm(null);
     };
 
@@ -486,7 +513,10 @@ const AdminDashboard = () => {
             await apiClient.delete(`/categories/${id}`);
             showToast('Category deleted successfully', 'success');
             fetchCategories();
-        } catch (err) { showToast('Failed to delete category', 'error'); }
+        } catch (err) {
+            const errorMsg = err.response?.data?.message || 'Failed to delete category';
+            showToast(errorMsg, 'error');
+        }
         setConfirm(null);
     };
 

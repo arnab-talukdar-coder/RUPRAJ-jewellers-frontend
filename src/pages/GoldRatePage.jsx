@@ -10,7 +10,8 @@ const KARAT_COLORS = {
   '14 Karat': '#8c2131',
   '18 Karat': '#e4be5e',
   '22 Karat': '#c20000',
-  '24 Karat': '#c8860a'
+  '24 Karat': '#c8860a',
+  'Silver': '#5c6b73'
 };
 
 const GoldRatePage = () => {
@@ -44,10 +45,19 @@ const GoldRatePage = () => {
       
       // Format data for recharts: group by date
       const dataByDate = {};
+      const karatMap = {
+        '9k': '9 Karat',
+        '14k': '14 Karat',
+        '18k': '18 Karat',
+        '22k': '22 Karat',
+        '24k': '24 Karat',
+        'silver': 'Silver'
+      };
       rawData.forEach(item => {
         const d = new Date(item.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
         if (!dataByDate[d]) dataByDate[d] = { date: d, originalDate: item.date };
-        dataByDate[d][item.karat] = item.rate;
+        const k = karatMap[item.karat?.toLowerCase()] || item.karat;
+        dataByDate[d][k] = item.rate;
       });
       // Convert to array and sort by date
       const chartData = Object.values(dataByDate).sort((a, b) => new Date(a.originalDate) - new Date(b.originalDate));
@@ -77,7 +87,7 @@ const GoldRatePage = () => {
     if (!weight || weight <= 0) return;
 
     // Use getGoldRateForPurity from Context so calculation is 100% synchronized with live table
-    const key = calcKarat.toLowerCase().replace(' karat', 'k');
+    const key = calcKarat === 'Silver' ? 'silver' : calcKarat.toLowerCase().replace(' karat', 'k');
     const ratePer10g = getGoldRateForPurity(key);
 
     const ratePer1g = ratePer10g / 10;
@@ -194,7 +204,7 @@ const GoldRatePage = () => {
               </thead>
               <tbody>
                 {[1, 8, 10, 100].map(gram => {
-                  const key = todayKarat.toLowerCase().replace(' karat', 'k');
+                  const key = todayKarat === 'Silver' ? 'silver' : todayKarat.toLowerCase().replace(' karat', 'k');
                   const baseToday10g = getGoldRateForPurity(key);
                   const yestRec = history[history.length - 2] || {};
                   const baseYest10g = yestRec[todayKarat] || (baseToday10g > 0 ? baseToday10g : 0);
@@ -240,8 +250,8 @@ const GoldRatePage = () => {
                 </tr>
               </thead>
               <tbody>
-                {/* Show last 5 days */}
-                {[...history].reverse().slice(0, 5).map((row, i) => (
+                {/* Show at least 7 days */}
+                {[...history].reverse().slice(0, Math.max(7, days)).map((row, i) => (
                   <tr key={i}>
                     <td>{row.date}</td>
                     <td><strong>₹{(row[historyKarat] || 0).toLocaleString()}</strong></td>
