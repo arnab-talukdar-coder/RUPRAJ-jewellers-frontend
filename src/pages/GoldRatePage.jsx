@@ -60,7 +60,23 @@ const GoldRatePage = () => {
         dataByDate[d][k] = item.rate;
       });
       // Convert to array and sort by date
-      const chartData = Object.values(dataByDate).sort((a, b) => new Date(a.originalDate) - new Date(b.originalDate));
+      const sortedData = Object.values(dataByDate).sort((a, b) => new Date(a.originalDate) - new Date(b.originalDate));
+      
+      // Carry forward last known rate for each karat so there are no 0 or missing gaps
+      const allKarats = Object.keys(KARAT_COLORS);
+      const lastKnownRates = {};
+      const chartData = sortedData.map(row => {
+        const updatedRow = { ...row };
+        allKarats.forEach(k => {
+          if (updatedRow[k] != null && updatedRow[k] > 0) {
+            lastKnownRates[k] = updatedRow[k];
+          } else if (lastKnownRates[k] != null) {
+            updatedRow[k] = lastKnownRates[k];
+          }
+        });
+        return updatedRow;
+      });
+
       setHistory(chartData);
     } catch (error) {
       console.error("Failed to fetch gold rate history", error);
