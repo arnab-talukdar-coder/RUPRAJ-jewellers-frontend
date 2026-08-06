@@ -292,6 +292,96 @@
     box-shadow: none;
 }
 
+/* ── Modern Add New Address Button & Empty State ── */
+.add-new-address-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #c20000, #900000);
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(194, 0, 0, 0.22);
+}
+
+.add-new-address-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(194, 0, 0, 0.38);
+    background: linear-gradient(135deg, #d91414, #a00000);
+}
+
+.empty-address-cta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background: #fffbf5;
+    border: 2px dashed #e8d9b0;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.empty-address-cta-card:hover {
+    background: #fff7eb;
+    border-color: #c20000;
+    transform: translateY(-2px);
+}
+
+.empty-addr-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(194, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.empty-address-cta-card h4 {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 1.25rem;
+    color: #1a1a1a;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+}
+
+.empty-address-cta-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 0 20px 0;
+}
+
+.btn-add-address-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #c20000, #900000);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(194, 0, 0, 0.25);
+}
+
+.btn-add-address-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(194, 0, 0, 0.4);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .checkout-container { grid-template-columns: 1fr; }

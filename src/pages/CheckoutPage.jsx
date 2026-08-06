@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, ShoppingBag, Lock, CheckCircle, Package, CreditCard, Banknote, Download } from 'lucide-react';
+import { MapPin, ShoppingBag, Lock, CheckCircle, Package, CreditCard, Banknote, Download, Plus } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import apiClient, { getImageUrl } from '../api/apiClient';
 import { useCart } from '../context/CartContext';
@@ -472,15 +472,28 @@ const CheckoutPage = () => {
                 <div className="checkout-left">
                     {/* Shipping Address */}
                     <div className="checkout-section">
-                        <div className="section-header">
-                            <h3><MapPin size={20} /> Shipping Address</h3>
-                            <button className="add-addr-link-btn" onClick={() => setShowAddressModal(true)}>
-                                + Add New Address
+                        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+                                <MapPin size={20} color="#c20000" /> Shipping Address
+                            </h3>
+                            <button 
+                                type="button" 
+                                className="add-new-address-btn" 
+                                onClick={() => setShowAddressModal(true)}
+                            >
+                                <Plus size={16} /> Add New Address
                             </button>
                         </div>
                         {addresses.length === 0 ? (
-                            <div className="checkout-no-address">
-                                No addresses found. <Link to="/account">Add an address</Link> first.
+                            <div className="empty-address-cta-card" onClick={() => setShowAddressModal(true)}>
+                                <div className="empty-addr-icon-wrapper">
+                                    <MapPin size={32} color="#c20000" />
+                                </div>
+                                <h4>No Shipping Address Found</h4>
+                                <p>Please add a shipping address to deliver your order</p>
+                                <button type="button" className="btn-add-address-cta" onClick={(e) => { e.stopPropagation(); setShowAddressModal(true); }}>
+                                    <Plus size={18} /> Add New Address
+                                </button>
                             </div>
                         ) : (
                             <div className="checkout-addresses">
