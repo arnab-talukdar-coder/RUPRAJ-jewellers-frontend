@@ -35,19 +35,13 @@ import "./ProductDetails.css";
 const ProductDetails = () => {
   const { id } = useParams();
   const [activeTab, setActiveTab] = useState("details");
-  const { getGoldRateForPurity, addToCart, addToWishlist, wishlist, setIsCartOpen, setIsAuthOpen } = useCart();
+  const { getGoldRateForPurity, addToCart, isInWishlist, toggleWishlist, wishlist, setIsCartOpen, setIsAuthOpen } = useCart();
   const { user } = useAuth();
   const { showToast } = useToast();
   const [activeImg, setActiveImg] = useState(0);
-  const [wishlisted, setWishlisted] = useState(false);
   const [quantity, setQuantity] = useState(1);
 
-  useEffect(() => {
-    if (wishlist && id) {
-      const found = wishlist.some(w => String(w.productId || w.product?.id || w.id) === String(id));
-      setWishlisted(found);
-    }
-  }, [wishlist, id]);
+  const wishlisted = isInWishlist(id);
 
   const fetchProductDetails = async () => {
     const response = await apiClient.get(`/products/${id}`);
@@ -96,7 +90,11 @@ const ProductDetails = () => {
       showToast(`${quantity} item(s) added to cart!`, 'success');
       setIsCartOpen(true);
     } catch (e) {
-      showToast('Failed to add to cart', 'error');
+      if (e?.response?.status === 401) {
+        setIsAuthOpen(true);
+      } else {
+        showToast('Failed to add to cart', 'error');
+      }
     }
   };
 
@@ -124,13 +122,13 @@ const ProductDetails = () => {
                   className={`thumb-node ${activeImg === idx ? 'active' : ''}`}
                   onClick={() => setActiveImg(idx)}
                 >
-                  <img src={getImageUrl(img)} alt="" />
+                  <img src={getImageUrl(img)} alt="" onError={(e) => { e.target.onerror = null; e.target.src = '/assets/placeholder.svg'; }} />
                 </div>
               ))}
             </div>
           )}
           <div className="main-display">
-            <img src={getImageUrl(product.images?.[activeImg] || product.images?.[0])} alt={product.name} />
+            <img src={getImageUrl(product.images?.[activeImg] || product.images?.[0])} alt={product.name} onError={(e) => { e.target.onerror = null; e.target.src = '/assets/placeholder.svg'; }} />
             <div className="image-zoom-overlay">Hover to Zoom</div>
           </div>
         </div>
@@ -170,8 +168,8 @@ const ProductDetails = () => {
             </button>
 
             <div className="icon-actions">
-              <button className={`circ-btn ${wishlisted ? 'active' : ''}`} onClick={() => addToWishlist(product.id)}>
-                <Heart size={20} fill={wishlisted ? "#c20000" : "none"} />
+              <button className={`circ-btn ${wishlisted ? 'active' : ''}`} onClick={() => toggleWishlist(product.id)}>
+                <Heart size={20} fill={wishlisted ? "#c20000" : "none"} color={wishlisted ? "#c20000" : "currentColor"} />
               </button>
               <button className="circ-btn" onClick={() => navigator.clipboard.writeText(window.location.href)}>
                 <Share2 size={20} />

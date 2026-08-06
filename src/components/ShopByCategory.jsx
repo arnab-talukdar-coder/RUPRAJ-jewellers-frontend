@@ -32,6 +32,23 @@ const STATIC_CATEGORY_IMAGES = {
   'chains': '/images/categories/necklace_1780431819461.png'
 };
 
+const formatCategoryName = (name = '') => {
+  if (!name) return '';
+  const norm = name.trim();
+  const lower = norm.toLowerCase();
+  
+  if (lower === 'bengle') return 'Bangle';
+  if (lower === 'finger ring') return 'Finger Ring';
+  if (lower.startsWith('chur + churi')) return 'Chur & Churi';
+  if (lower === 'losket') return 'Locket';
+  if (lower === 'pendent') return 'Pendant';
+  if (lower === 'pola necklace') return 'Pola Necklace';
+  if (lower.startsWith('pearl + cristal') || lower.startsWith('pearl + crystal')) return 'Pearl & Crystal';
+  if (lower === 'punjabi kara') return 'Punjabi Kara';
+  
+  return norm.replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
 const ShopByCategory = () => {
   const navigate = useNavigate();
   const { categoryTree, allCategories } = useCategories();
@@ -140,7 +157,7 @@ const ShopByCategory = () => {
                   />
                   <div className="sbc-cat-img-overlay" />
                 </div>
-                <p className="sbc-cat-name">{cat.name.toUpperCase()}</p>
+                <p className="sbc-cat-name">{formatCategoryName(cat.name).toUpperCase()}</p>
               </div>
             );
           })}
@@ -187,7 +204,7 @@ const ShopByCategory = () => {
                           }}
                         >
                           <span className="tile-icon">✦</span>
-                          <span className="tile-name">{child.name}</span>
+                          <span className="tile-name">{formatCategoryName(child.name)}</span>
                           <span className="arrow-right">→</span>
                         </div>
                         {child.children && child.children.length > 0 && (
@@ -201,7 +218,7 @@ const ShopByCategory = () => {
                                   setShowAllModal(false);
                                 }}
                               >
-                                {sub.name}
+                                {formatCategoryName(sub.name)}
                               </button>
                             ))}
                           </div>

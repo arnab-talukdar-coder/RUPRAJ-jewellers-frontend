@@ -24,7 +24,7 @@ const OccasionShop = () => {
                 key={occ.id} 
                 className="occasion-pill"
                 style={{ '--occ-bg': occ.color }}
-                onClick={() => navigate('/category/All')}
+                onClick={() => navigate(`/category/${encodeURIComponent(occ.name)}`)}
               >
                 <div className="occasion-icon">{occ.icon}</div>
                 <span className="occasion-name">{occ.name}</span>

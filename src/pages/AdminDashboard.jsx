@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import {
     LayoutDashboard, ShoppingBag, List, Package, TrendingUp,
     Plus, Edit, Trash2, CheckCircle, Clock, X, Save, Upload,
@@ -117,6 +118,7 @@ const CategoryModal = ({ category, allCats, onClose, onSaved }) => {
 
 /* ─── Product Modal (Add / Edit) ───────────────────────────── */
 const ProductModal = ({ product, categories, onClose, onSaved }) => {
+    const queryClient = useQueryClient();
     const [form, setForm] = useState({
         name: product?.name || '',
         description: product?.description || '',
@@ -183,6 +185,7 @@ const ProductModal = ({ product, categories, onClose, onSaved }) => {
                     headers: { 'Content-Type': 'multipart/form-data' }
                 });
             }
+            queryClient.invalidateQueries();
             if (onSaved) await onSaved();
             onClose();
         } catch (err) {
@@ -293,7 +296,7 @@ const ProductModal = ({ product, categories, onClose, onSaved }) => {
                     <div className="form-group" style={{ gridColumn: '1 / -1', marginTop: '15px' }}>
                         <label>Product Tags (Multi-select)</label>
                         <div className="tags-container" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginTop: '10px' }}>
-                            {['bestseller', 'trending', 'wedding', 'gifting', 'new_arrival'].map(tag => (
+                            {['bestseller', 'trending', 'wedding', 'engagement', 'anniversary', 'gifting', 'festival', 'daily_wear', 'new_arrival'].map(tag => (
                                 <label key={tag} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', background: '#f5f5f5', padding: '8px 12px', borderRadius: '20px', fontSize: '0.9rem' }}>
                                     <input 
                                         type="checkbox" 
@@ -371,6 +374,7 @@ const AdminDashboard = () => {
     const { showToast } = useToast();
     const { user } = useAuth();
     const { categoryTree, allCategories, fetchCategories } = useCategories();
+    const queryClient = useQueryClient();
     const [loading, setLoading] = useState(false);
     const [stats, setStats] = useState({ products: 0, categories: 0, orders: 0 });
 
@@ -499,6 +503,7 @@ const AdminDashboard = () => {
     const handleDeleteProduct = async (id) => {
         try {
             await apiClient.delete(`/products/${id}`);
+            queryClient.invalidateQueries();
             showToast('Product deleted successfully', 'success');
             fetchProducts();
         } catch (err) {
@@ -511,6 +516,7 @@ const AdminDashboard = () => {
     const handleDeleteCategory = async (id) => {
         try {
             await apiClient.delete(`/categories/${id}`);
+            queryClient.invalidateQueries();
             showToast('Category deleted successfully', 'success');
             fetchCategories();
         } catch (err) {
@@ -519,6 +525,8 @@ const AdminDashboard = () => {
         }
         setConfirm(null);
     };
+
+
 
     const navItems = [
         { id: 'dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
@@ -687,7 +695,7 @@ const AdminDashboard = () => {
                                             <tr key={product.id}>
                                                 <td>
                                                     {product.images?.length > 0
-                                                        ? <img src={getImageUrl(product.images[0])} alt="" className="table-img" />
+                                                        ? <img src={getImageUrl(product.images[0])} alt="" className="table-img" onError={(e) => { e.target.onerror = null; e.target.src = '/assets/placeholder.svg'; }} />
                                                         : <div className="table-img-placeholder"><ImageIcon size={20} /></div>
                                                     }
                                                 </td>

@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
+import { Heart } from 'lucide-react';
 import apiClient, { getImageUrl } from "../api/apiClient";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -12,7 +13,7 @@ const CategoryPage = () => {
   const { categoryName } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { getGoldRateForPurity, addToCart, setIsCartOpen, setIsAuthOpen } = useCart();
+  const { getGoldRateForPurity, addToCart, isInWishlist, toggleWishlist, setIsCartOpen, setIsAuthOpen } = useCart();
   const { user } = useAuth();
   const { allCategories, loading: loadingCategories } = useCategories();
   // Get maxPrice from query params
@@ -26,13 +27,13 @@ const CategoryPage = () => {
     setPage(1);
   }, [categoryName]);
 
-  const currentCategory = useMemo(() => {
-    if (!categoryName) return null;
+  const matchingCategories = useMemo(() => {
+    if (!categoryName) return [];
     const raw = decodeURIComponent(categoryName).trim().toLowerCase();
-    
-    // 1. Exact match
-    let found = allCategories.find(c => c.name?.trim().toLowerCase() === raw);
-    if (found) return found;
+
+    // 1. All exact name matches across metals (e.g. Gold "Baby ring", Silver "baby ring")
+    let matches = allCategories.filter(c => c.name?.trim().toLowerCase() === raw);
+    if (matches.length > 0) return matches;
 
     // 2. Singular / Plural / Spelling Variations
     const aliases = {
@@ -55,37 +56,98 @@ const CategoryPage = () => {
     };
 
     const targetAliases = aliases[raw] || [];
-    found = allCategories.find(c => {
-      const cNorm = c.name?.trim().toLowerCase();
-      return targetAliases.includes(cNorm);
-    });
-    if (found) return found;
+    if (targetAliases.length > 0) {
+      matches = allCategories.filter(c => {
+        const cNorm = c.name?.trim().toLowerCase();
+        return targetAliases.includes(cNorm);
+      });
+      if (matches.length > 0) return matches;
+    }
 
     // 3. Substring matching fallback
-    return allCategories.find(c => {
+    return allCategories.filter(c => {
       const cNorm = c.name?.trim().toLowerCase();
       return cNorm && (cNorm.includes(raw) || raw.includes(cNorm));
-    }) || null;
+    });
   }, [allCategories, categoryName]);
+
+  const currentCategory = matchingCategories[0] || null;
+  const catIdsArray = matchingCategories.map(c => c.id);
+  const categoryIdsKey = catIdsArray.join(',');
 
   const activeCategory = currentCategory?.name || categoryName || "Jewellery";
 
   const fetchCategoryProducts = async ({ queryKey }) => {
-    const [, catName, catId, currentPage] = queryKey;
+    const [, catName, catIds, currentPage] = queryKey;
     let url = `/products?page=${currentPage}&limit=12`;
     
     const decoded = catName ? decodeURIComponent(catName).trim().toLowerCase() : '';
 
+    const tagMap = {
+      'new arrivals': 'new_arrival',
+      'new arrival': 'new_arrival',
+      'bestsellers': 'bestseller',
+      'best sellers': 'bestseller',
+      'bestseller': 'bestseller',
+      'trending': 'trending',
+      'gifting': 'gifting',
+      'gifts': 'gifting',
+      'gift': 'gifting',
+      'wedding': 'wedding',
+      'engagement': 'engagement',
+      'anniversary': 'anniversary',
+      'festivals': 'festival',
+      'festival': 'festival',
+      'festive': 'festival',
+      'daily wear': 'daily_wear',
+      'daily': 'daily_wear',
+    };
+
     if (decoded === 'all') {
       // Fetch all products, don't append query filters
-    } else if (decoded === 'new arrivals') {
-      url += `&tag=new_arrival`;
-    } else if (decoded === 'bestsellers' || decoded === 'best sellers') {
-      url += `&tag=bestseller`;
-    } else if (decoded === 'gifting' || decoded === 'gifts') {
-      url += `&tag=gifting`;
-    } else if (catId) {
-      url += `&categoryId=${catId}`;
+    } else if (tagMap[decoded]) {
+      const targetTag = tagMap[decoded];
+      const tagRes = await apiClient.get(`/products?page=${currentPage}&limit=12&tag=${targetTag}`);
+      const tagData = tagRes?.data;
+      let list = Array.isArray(tagData) ? tagData
+                 : Array.isArray(tagData?.products) ? tagData.products
+                 : Array.isArray(tagData?.data) ? tagData.data
+                 : [];
+      if (list.length === 0) {
+        const searchRes = await apiClient.get(`/products?page=${currentPage}&limit=12&search=${encodeURIComponent(catName)}`);
+        const searchData = searchRes?.data;
+        const searchList = Array.isArray(searchData) ? searchData
+                         : Array.isArray(searchData?.products) ? searchData.products
+                         : Array.isArray(searchData?.data) ? searchData.data
+                         : [];
+        if (searchList.length > 0) list = searchList;
+      }
+      return {
+        list,
+        total: tagData?.meta?.total ?? list.length,
+        totalPages: tagData?.meta?.totalPages ?? 1
+      };
+    } else if (Array.isArray(catIds) && catIds.length > 0) {
+      for (const id of catIds) {
+        try {
+          const testRes = await apiClient.get(`/products?page=${currentPage}&limit=12&categoryId=${id}`);
+          const testData = testRes?.data;
+          const testList = Array.isArray(testData) ? testData
+                         : Array.isArray(testData?.products) ? testData.products
+                         : Array.isArray(testData?.data) ? testData.data
+                         : [];
+          if (testList.length > 0) {
+            return {
+              list: testList,
+              total: testData?.meta?.total ?? testList.length,
+              totalPages: testData?.meta?.totalPages ?? 1
+            };
+          }
+        } catch (e) {
+          console.error('Category query failed for id', id, e);
+        }
+      }
+      url += `&categoryId=${catIds[0]}`;
     } else if (catName) {
       url += `&search=${encodeURIComponent(catName)}`;
     }
@@ -96,6 +158,7 @@ const CategoryPage = () => {
                : Array.isArray(data?.products) ? data.products
                : Array.isArray(data?.data) ? data.data
                : [];
+
     return {
       list,
       total: data?.meta?.total ?? list.length,
@@ -104,9 +167,11 @@ const CategoryPage = () => {
   };
 
   const { data, isLoading: loadingProducts } = useQuery({
-    queryKey: ['categoryProducts', categoryName, currentCategory?.id, page],
+    queryKey: ['categoryProducts', categoryName, catIdsArray, page],
     queryFn: fetchCategoryProducts,
     enabled: !loadingCategories, // Wait for categories to load
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   const products = data?.list || [];
@@ -174,6 +239,7 @@ const CategoryPage = () => {
         <div className="category-products-grid">
           {products.length > 0 ? products.filter(p => calculatePrice(p) <= maxPrice).map((product) => {
             const price = calculatePrice(product);
+            const inWishlist = isInWishlist(product.id);
             return (
               <div
                 key={product.id}
@@ -185,9 +251,10 @@ const CategoryPage = () => {
                   {product.stock > 0 && product.stock <= 5 && <div className="cat-product-badge low-stock">ONLY {product.stock} LEFT</div>}
 
                   <img
-                    src={product.images && product.images.length > 0 ? getImageUrl(product.images[0]) : '/assets/placeholder.png'}
+                    src={product.images && product.images.length > 0 ? getImageUrl(product.images[0]) : '/assets/placeholder.svg'}
                     alt={product.name}
                     loading="lazy"
+                    onError={(e) => { e.target.onerror = null; e.target.src = '/assets/placeholder.svg'; }}
                   />
 
                   <button
@@ -227,7 +294,9 @@ const CategoryPage = () => {
                           await addToCart(product.id);
                           setIsCartOpen(true);
                         } catch (err) {
-                          console.warn('Add to cart failed');
+                          if (err?.response?.status === 401) {
+                            setIsAuthOpen(true);
+                          }
                         }
                       }}
                     >
@@ -235,10 +304,22 @@ const CategoryPage = () => {
                     </button>
 
                     <button
-                      className="wishlist-btn"
-                      onClick={(e) => e.stopPropagation()}
+                      className={`wishlist-btn ${inWishlist ? 'wishlisted' : ''}`}
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        if (!user) {
+                          setIsAuthOpen(true);
+                          return;
+                        }
+                        try {
+                          await toggleWishlist(product.id);
+                        } catch (err) {
+                          console.warn('Wishlist toggle failed', err);
+                        }
+                      }}
+                      title={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
                     >
-                      ❤️
+                      <Heart size={18} fill={inWishlist ? '#c20000' : 'none'} color={inWishlist ? '#c20000' : '#666'} />
                     </button>
                   </div>
                 </div>

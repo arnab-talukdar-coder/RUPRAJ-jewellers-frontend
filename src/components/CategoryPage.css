@@ -297,12 +297,18 @@
     font-size: 1.1rem;
     transition: all 0.22s;
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .wishlist-btn:hover {
     background: #fff0f0;
     border-color: var(--primary);
     transform: scale(1.08);
+}
+
+.wishlist-btn.wishlisted {
+    background: #fff0f0;
+    border-color: var(--primary, #c20000);
 }
 
 /* No products message */

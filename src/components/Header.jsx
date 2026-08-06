@@ -8,21 +8,45 @@ import AuthModal from './AuthModal';
 import CartDrawer from './CartDrawer';
 import './Header.css';
 
+/* ── Category name display formatter ── */
+const formatCategoryName = (name = '') => {
+    if (!name) return '';
+    const norm = name.trim();
+    const lower = norm.toLowerCase();
+    
+    if (lower === 'bengle') return 'Bangle';
+    if (lower === 'finger ring') return 'Finger Ring';
+    if (lower.startsWith('chur + churi')) return 'Chur & Churi';
+    if (lower === 'losket') return 'Locket';
+    if (lower === 'pendent') return 'Pendant';
+    if (lower === 'pola necklace') return 'Pola Necklace';
+    if (lower.startsWith('pearl + cristal') || lower.startsWith('pearl + crystal')) return 'Pearl & Crystal';
+    if (lower === 'punjabi kara') return 'Punjabi Kara';
+    
+    return norm.replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
 /* ── Category icon/color mapping for premium tile display ── */
 const getCategoryMeta = (name = '') => {
     const n = name.toLowerCase();
-    if (n.includes('ring')) return { icon: '💍', color: '#fff5f5', accent: '#c20000' };
-    if (n.includes('chain')) return { icon: '🔗', color: '#fdf5e0', accent: '#b8860b' };
-    if (n.includes('earring')) return { icon: '✨', color: '#f5f0ff', accent: '#7b2d8b' };
-    if (n.includes('bangle') || n.includes('bala')) return { icon: '🪬', color: '#f0fff4', accent: '#1a7a4a' };
-    if (n.includes('necklace')) return { icon: '📿', color: '#fff0fa', accent: '#c2006e' };
-    if (n.includes('pendant')) return { icon: '💎', color: '#f0f8ff', accent: '#00508c' };
-    if (n.includes('choker')) return { icon: '🌸', color: '#fff8f0', accent: '#c27000' };
-    if (n.includes('anklet')) return { icon: '🌿', color: '#f0fff0', accent: '#2d7a2d' };
-    if (n.includes('nose') || n.includes('nosepin')) return { icon: '🔮', color: '#f5f0ff', accent: '#6a1a8b' };
-    if (n.includes('mangal')) return { icon: '❤️', color: '#fff0f5', accent: '#c20000' };
-    if (n.includes('baby')) return { icon: '🍭', color: '#fffbf0', accent: '#c27000' };
-    return { icon: '💫', color: '#f8f8f8', accent: '#555' };
+    if (n.includes('ring')) return { icon: '💍', color: '#FFF5F5', accent: '#D91414', label: 'Ring' };
+    if (n.includes('chain')) return { icon: '📿', color: '#FFFDF0', accent: '#B8860B', label: 'Chain' };
+    if (n.includes('earring')) return { icon: '✨', color: '#FAF2FF', accent: '#8B1FA3', label: 'Earrings' };
+    if (n.includes('bangle') || n.includes('bengle') || n.includes('bala') || n.includes('chur') || n.includes('noa') || n.includes('sankha') || n.includes('mantasa') || n.includes('kara')) {
+        return { icon: '🪬', color: '#F0FFF6', accent: '#0D8A4F', label: 'Bangles' };
+    }
+    if (n.includes('necklace') || n.includes('choker') || n.includes('sithahar') || n.includes('lohori') || n.includes('mangal')) {
+        return { icon: '👑', color: '#FFF6F0', accent: '#C25E00', label: 'Necklace' };
+    }
+    if (n.includes('pendant') || n.includes('pendent') || n.includes('losket') || n.includes('locket')) {
+        return { icon: '💎', color: '#F0F7FF', accent: '#0066CC', label: 'Pendant' };
+    }
+    if (n.includes('nose') || n.includes('nosepin')) return { icon: '🔮', color: '#FBF0FF', accent: '#6A1A8B', label: 'Nose Pin' };
+    if (n.includes('pola')) return { icon: '🏮', color: '#FFF0F3', accent: '#C2002B', label: 'Pola' };
+    if (n.includes('pearl') || n.includes('cristal') || n.includes('crystal')) return { icon: '🌸', color: '#FAF0FE', accent: '#800080', label: 'Pearls' };
+    if (n.includes('coin')) return { icon: '🪙', color: '#FFFBF0', accent: '#D4AF37', label: 'Coins' };
+    if (n.includes('diamond')) return { icon: '💎', color: '#F5F7FA', accent: '#1A2A3A', label: 'Diamond' };
+    return { icon: '✦', color: '#FAFAFA', accent: '#777777', label: 'Jewelry' };
 };
 
 const getParentMeta = (name = '') => {
@@ -38,6 +62,7 @@ const Header = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [megaOpen, setMegaOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(0);
+    const [subSearch, setSubSearch] = useState('');
     const [openMobileCategory, setOpenMobileCategory] = useState(null);
     const { user, logout, isAdmin } = useAuth();
     const { goldRate, goldRates, getGoldRateForPurity, cart, isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen } = useCart();
@@ -84,6 +109,21 @@ const Header = () => {
     }, [isTouch]);
 
     const activeCategory = categoryTree[activeTab] || categoryTree[0];
+
+    // Reset subSearch on active tab change
+    React.useEffect(() => {
+        setSubSearch('');
+    }, [activeTab]);
+
+    const filteredSubCategories = React.useMemo(() => {
+        if (!activeCategory?.children) return [];
+        if (!subSearch.trim()) return activeCategory.children;
+        const q = subSearch.toLowerCase().trim();
+        return activeCategory.children.filter(sub => 
+            sub.name.toLowerCase().includes(q) || 
+            sub.children?.some(c => c.name.toLowerCase().includes(q))
+        );
+    }, [activeCategory, subSearch]);
 
     return (
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
@@ -217,9 +257,6 @@ const Header = () => {
                     <Link to="/category/New Arrivals" className="category-link quick-link">
                         <span className="quick-link-dot" />New Arrivals
                     </Link>
-                    {/* <Link to="/category/Best Sellers" className="category-link quick-link">
-                        Best Sellers
-                    </Link> */}
                     <Link to="/category/Gifts" className="category-link quick-link">
                         Gifting
                     </Link>
@@ -297,56 +334,105 @@ const Header = () => {
                                 {/* Panel Header */}
                                 <div className="mega-panel-header">
                                     <div className="mega-panel-title-group">
-                                        <Link
-                                            to={`/category/${encodeURIComponent(activeCategory.name)}`}
-                                            className="mega-panel-title"
-                                            onClick={() => setMegaOpen(false)}
-                                        >
-                                            {activeCategory.name} <span className="panel-all-link">View All →</span>
-                                        </Link>
+                                        <div className="mega-panel-title-row">
+                                            <Link
+                                                to={`/category/${encodeURIComponent(activeCategory.name)}`}
+                                                className="mega-panel-title"
+                                                onClick={() => setMegaOpen(false)}
+                                            >
+                                                {activeCategory.name} Collection
+                                            </Link>
+                                            <span className="mega-panel-count-badge">
+                                                {activeCategory.children?.length || 0} Subcategories
+                                            </span>
+                                        </div>
                                         <p className="mega-panel-subtitle">
-                                            {activeCategory.description || `Explore our finest ${activeCategory.name} collection`}
+                                            {activeCategory.description || `Explore our handcrafted ${activeCategory.name} jewellery designs`}
                                         </p>
                                     </div>
-                                    <div className="mega-panel-badge" style={{ background: getParentMeta(activeCategory.name).gradient }}>
-                                        <Sparkles size={12} />
-                                        <span>{getParentMeta(activeCategory.name).badge}</span>
+                                    
+                                    <div className="mega-panel-actions">
+                                        <div className="mega-panel-search-box">
+                                            <Search size={14} className="panel-search-icon" />
+                                            <input
+                                                type="text"
+                                                placeholder={`Filter ${activeCategory.name}...`}
+                                                value={subSearch}
+                                                onChange={(e) => setSubSearch(e.target.value)}
+                                                className="panel-search-input"
+                                            />
+                                            {subSearch && (
+                                                <button className="panel-search-clear" onClick={() => setSubSearch('')}>&times;</button>
+                                            )}
+                                        </div>
+                                        <Link
+                                            to={`/category/${encodeURIComponent(activeCategory.name)}`}
+                                            className="mega-view-all-btn"
+                                            onClick={() => setMegaOpen(false)}
+                                        >
+                                            View All {activeCategory.name} →
+                                        </Link>
                                     </div>
                                 </div>
 
                                 {/* Subcategory Tiles Grid */}
-                                {activeCategory.children?.length > 0 ? (
+                                {filteredSubCategories.length > 0 ? (
                                     <div className="mega-tiles-grid">
-                                        {activeCategory.children.map(sub => {
+                                        {filteredSubCategories.map(sub => {
                                             const meta = getCategoryMeta(sub.name);
+                                            const displayName = formatCategoryName(sub.name);
                                             return (
-                                                <Link
+                                                <div
                                                     key={sub.id}
-                                                    to={`/category/${encodeURIComponent(sub.name)}`}
                                                     className="mega-tile"
-                                                    onClick={() => setMegaOpen(false)}
+                                                    onClick={() => {
+                                                        navigate(`/category/${encodeURIComponent(sub.name)}`);
+                                                        setMegaOpen(false);
+                                                    }}
                                                     style={{ '--tile-accent': meta.accent, '--tile-bg': meta.color }}
                                                 >
-                                                    <div className="mega-tile-icon" style={{ background: meta.color, color: meta.accent }}>
-                                                        <img src="/assets/logo.png" alt="" className="mega-tile-logo" />
+                                                    <div className="mega-tile-header">
+                                                        <div className="mega-tile-icon" style={{ background: meta.color, color: meta.accent }}>
+                                                            <span className="mega-tile-emoji">{meta.icon}</span>
+                                                        </div>
+                                                        <ChevronRight size={14} className="mega-tile-arrow" />
                                                     </div>
                                                     <div className="mega-tile-body">
-                                                        <span className="mega-tile-name">{sub.name}</span>
-                                                        {sub.children?.length > 0 && (
-                                                            <span className="mega-tile-sub-count">{sub.children.length} types</span>
-                                                        )}
+                                                        <span className="mega-tile-name" title={displayName}>{displayName}</span>
+                                                        <span className="mega-tile-sub-count">
+                                                            {sub.children?.length > 0 ? `${sub.children.length} types` : 'Explore designs'}
+                                                        </span>
                                                     </div>
-                                                    <ChevronRight size={12} className="mega-tile-arrow" />
-                                                </Link>
+
+                                                    {/* Sub-subcategories / Level 3 chips */}
+                                                    {sub.children?.length > 0 && (
+                                                        <div className="mega-tile-chips">
+                                                            {sub.children.slice(0, 3).map(childSub => (
+                                                                <button
+                                                                    key={childSub.id}
+                                                                    className="mega-chip"
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        navigate(`/category/${encodeURIComponent(childSub.name)}`);
+                                                                        setMegaOpen(false);
+                                                                    }}
+                                                                >
+                                                                    {formatCategoryName(childSub.name)}
+                                                                </button>
+                                                            ))}
+                                                            {sub.children.length > 3 && (
+                                                                <span className="mega-chip-more">+{sub.children.length - 3}</span>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
                                             );
                                         })}
                                     </div>
                                 ) : (
                                     <div className="mega-empty">
-                                        <p>Explore {activeCategory.name} collection</p>
-                                        <Link to={`/category/${encodeURIComponent(activeCategory.name)}`} onClick={() => setMegaOpen(false)}>
-                                            Shop Now →
-                                        </Link>
+                                        <p>No subcategories found matching "{subSearch}"</p>
+                                        <button className="mega-empty-clear" onClick={() => setSubSearch('')}>Clear Filter</button>
                                     </div>
                                 )}
                             </div>
@@ -395,17 +481,20 @@ const Header = () => {
                                 </div>
                                 {openMobileCategory === cat.id && cat.children?.length > 0 && (
                                     <div className="mobile-sub-panel">
-                                        {cat.children.map(sub => (
-                                            <Link
-                                                key={sub.id}
-                                                to={`/category/${encodeURIComponent(sub.name)}`}
-                                                className="mobile-sub-item"
-                                                onClick={() => setMobileMenuOpen(false)}
-                                            >
-                                                <span className="mobile-sub-dot" />
-                                                {sub.name}
-                                            </Link>
-                                        ))}
+                                        {cat.children.map(sub => {
+                                            const meta = getCategoryMeta(sub.name);
+                                            return (
+                                                <Link
+                                                    key={sub.id}
+                                                    to={`/category/${encodeURIComponent(sub.name)}`}
+                                                    className="mobile-sub-item"
+                                                    onClick={() => setMobileMenuOpen(false)}
+                                                >
+                                                    <span className="mobile-sub-icon">{meta.icon}</span>
+                                                    <span>{formatCategoryName(sub.name)}</span>
+                                                </Link>
+                                            );
+                                        })}
                                     </div>
                                 )}
                             </div>

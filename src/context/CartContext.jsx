@@ -94,8 +94,10 @@ export const CartProvider = ({ children }) => {
         try {
             const response = await apiClient.get('/wishlist');
             const data = response.data;
-            const list = Array.isArray(data) ? data
+            const list = Array.isArray(data?.data?.items) ? data.data.items
                        : Array.isArray(data?.items) ? data.items
+                       : Array.isArray(data?.data) ? data.data
+                       : Array.isArray(data) ? data
                        : [];
             setWishlist(list);
         } catch (error) {
@@ -115,11 +117,19 @@ export const CartProvider = ({ children }) => {
 
     // ─── Cart Mutations ───────────────────────────────────
     const addToCart = async (productId, quantity = 1) => {
+        if (!user) {
+            setIsAuthOpen(true);
+            return;
+        }
         try {
             const response = await apiClient.post('/cart', { productId, quantity });
             await fetchCart();
+            setIsCartOpen(true);
             return response.data;
         } catch (error) {
+            if (error?.response?.status === 401) {
+                setIsAuthOpen(true);
+            }
             console.error('Add to cart failed:', error?.response?.data?.message || error.message);
             throw error;
         }
@@ -149,15 +159,14 @@ export const CartProvider = ({ children }) => {
 
     // ─── Wishlist Mutations ───────────────────────────────
     const addToWishlist = async (productId) => {
+        if (!user) {
+            setIsAuthOpen(true);
+            return;
+        }
         try {
             const response = await apiClient.post('/wishlist', { productId });
-            const data = response.data;
-            const list = Array.isArray(data) ? data
-                       : Array.isArray(data?.items) ? data.items
-                       : wishlist;
-            setWishlist(list);
-            fetchWishlist();
-            return data;
+            await fetchWishlist();
+            return response.data;
         } catch (error) {
             console.error('Add to wishlist failed:', error?.response?.data?.message || error.message);
             throw error;
@@ -165,13 +174,33 @@ export const CartProvider = ({ children }) => {
     };
 
     const removeFromWishlist = async (productId) => {
+        if (!user) return;
         try {
             await apiClient.delete(`/wishlist/${productId}`);
-            setWishlist(prev => prev.filter(w => (w.productId || w.id) !== productId));
-            fetchWishlist();
+            setWishlist(prev => prev.filter(w => (w.productId || w.product?.id || w.id) !== productId));
+            await fetchWishlist();
         } catch (error) {
             console.error('Remove from wishlist failed:', error?.response?.data?.message || error.message);
             throw error;
+        }
+    };
+
+    const isInWishlist = useCallback((productId) => {
+        if (!wishlist || !productId) return false;
+        return wishlist.some(w => String(w.productId || w.product?.id || w.id) === String(productId));
+    }, [wishlist]);
+
+    const toggleWishlist = async (productId) => {
+        if (!user) {
+            setIsAuthOpen(true);
+            return false;
+        }
+        if (isInWishlist(productId)) {
+            await removeFromWishlist(productId);
+            return false;
+        } else {
+            await addToWishlist(productId);
+            return true;
         }
     };
 
@@ -182,7 +211,7 @@ export const CartProvider = ({ children }) => {
             isAuthOpen, setIsAuthOpen,
             fetchCart, fetchWishlist, fetchGoldRate,
             addToCart, updateCartItem, removeFromCart,
-            addToWishlist, removeFromWishlist,
+            addToWishlist, removeFromWishlist, isInWishlist, toggleWishlist,
             getGoldRateForPurity,
         }}>
             {children}

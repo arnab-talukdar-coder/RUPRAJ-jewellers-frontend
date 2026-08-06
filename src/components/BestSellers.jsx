@@ -31,22 +31,37 @@ const FALLBACK_IMAGES = [
 ];
 
 const BestSellers = () => {
-    const { getGoldRateForPurity, addToCart, wishlist, addToWishlist, setIsCartOpen, setIsAuthOpen } = useCart();
+    const { getGoldRateForPurity, addToCart, wishlist, addToWishlist, isInWishlist, toggleWishlist, setIsCartOpen, setIsAuthOpen } = useCart();
     const { user } = useAuth();
     const navigate = useNavigate();
 
     const fetchTrendingProducts = async () => {
-        const response = await apiClient.get('/products?tag=bestseller&limit=8');
-        const data = response?.data;
+        // Query products tagged with 'trending' first
+        let response = await apiClient.get('/products?tag=trending&limit=8');
+        let data = response?.data;
         let list = Array.isArray(data) ? data
                    : Array.isArray(data?.products) ? data.products
                    : Array.isArray(data?.data) ? data.data
                    : [];
-        // Fallback to recent products if no bestsellers are tagged yet
+
+        // Fallback to 'bestseller' tag if no trending items
         if (list.length === 0) {
-            const fallbackRes = await apiClient.get('/products?limit=8');
-            const fd = fallbackRes?.data;
-            list = Array.isArray(fd) ? fd : Array.isArray(fd?.products) ? fd.products : Array.isArray(fd?.data) ? fd.data : [];
+            response = await apiClient.get('/products?tag=bestseller&limit=8');
+            data = response?.data;
+            list = Array.isArray(data) ? data
+                       : Array.isArray(data?.products) ? data.products
+                       : Array.isArray(data?.data) ? data.data
+                       : [];
+        }
+
+        // Fallback to recent products if no tagged products found
+        if (list.length === 0) {
+            response = await apiClient.get('/products?limit=8');
+            data = response?.data;
+            list = Array.isArray(data) ? data
+                       : Array.isArray(data?.products) ? data.products
+                       : Array.isArray(data?.data) ? data.data
+                       : [];
         }
         if (list.length === 0) throw new Error("No products found");
         return list;
@@ -55,7 +70,9 @@ const BestSellers = () => {
     const { data: products, isLoading: loading, isError } = useQuery({
         queryKey: ['trendingProducts'],
         queryFn: fetchTrendingProducts,
-        retry: 1, // Only retry once to fallback quickly
+        staleTime: 0,
+        refetchOnMount: 'always',
+        retry: 1,
     });
 
     const useFallback = isError || (!loading && (!products || products.length === 0));
@@ -98,7 +115,7 @@ const BestSellers = () => {
 
             <div className="products-grid">
                 {displayProducts.map((product, idx) => {
-                    const inWishlist = wishlist?.some(w => (w.productId === product.id) || (w.product?.id === product.id));
+                    const inWishlist = isInWishlist(product.id);
                     return (
                         <div 
                             key={product.id} 
@@ -122,7 +139,7 @@ const BestSellers = () => {
                                         e.stopPropagation();
                                         if (useFallback) return;
                                         if (!user) { setIsAuthOpen(true); return; }
-                                        try { await addToWishlist(product.id); } catch {}
+                                        try { await toggleWishlist(product.id); } catch {}
                                     }}
                                 >
                                     <Heart size={16} fill={inWishlist ? '#c20000' : 'none'} color={inWishlist ? '#c20000' : '#333'} />

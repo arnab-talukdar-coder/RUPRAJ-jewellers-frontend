@@ -7,7 +7,7 @@ const API_BASE_URL = `${BASE_URL}/api`;
  * Formats image URL to handle both relative paths and absolute URLs (like Cloudinary)
  */
 export const getImageUrl = (path) => {
-    if (!path) return '/assets/placeholder.png';
+    if (!path) return '/assets/placeholder.svg';
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
     return `${BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 };
@@ -46,9 +46,10 @@ apiClient.interceptors.response.use(
         return response;
     },
     (error) => {
-        // On 401, clear stale token and redirect to home
+        // On 401, clear stale token and notify AuthContext
         if (error.response?.status === 401) {
             localStorage.removeItem('token');
+            window.dispatchEvent(new Event('auth:unauthorized'));
         }
         return Promise.reject(error);
     }
