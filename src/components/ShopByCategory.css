@@ -131,8 +131,9 @@
 }
 
 /* ── View All Card ── */
-.sbc-view-all-card .sbc-cat-img-wrap {
-  display: none; /* No image for this card */
+.sbc-view-all-card .sbc-cat-img-wrap,
+.sbc-view-all-card .sbc-cat-name {
+  display: none !important; /* No image or bottom label for this card */
 }
 
 .sbc-view-all-inner {
@@ -242,10 +243,10 @@
 .sbc-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(18, 10, 10, 0.72);
+  background: rgba(18, 10, 10, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  z-index: 100000;
+  z-index: 999999;
   display: flex;
   align-items: center;
   justify-content: center;

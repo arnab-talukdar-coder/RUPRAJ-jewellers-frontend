@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import './CategoryModal.css';
 
 const categoriesImgMap = {
@@ -37,7 +38,7 @@ const CategoryModal = ({ activeCategory, onClose }) => {
 
     if (!activeCategory) return null;
 
-    return (
+    return createPortal(
         <div className="category-modal-overlay">
             <div className="category-modal-content">
                 <div className="category-modal-top">
@@ -101,7 +102,8 @@ const CategoryModal = ({ activeCategory, onClose }) => {
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

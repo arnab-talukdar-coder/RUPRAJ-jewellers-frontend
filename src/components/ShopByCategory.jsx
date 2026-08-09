@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X, Sparkles, Layers } from 'lucide-react';
 import apiClient, { getImageUrl } from '../api/apiClient';
@@ -237,14 +238,13 @@ const ShopByCategory = () => {
                   View All <ArrowRight size={16} />
                 </button>
               </div>
-              <p className="sbc-cat-name">VIEW ALL</p>
             </div>
           )}
         </div>
       </div>
 
       {/* Explore All Categories Modal */}
-      {showAllModal && (
+      {showAllModal && createPortal(
         <div className="sbc-modal-overlay" onClick={() => setShowAllModal(false)}>
           <div className="sbc-modal-content" onClick={(e) => e.stopPropagation()}>
             {/* Modal Top Banner & Header */}
@@ -383,7 +383,8 @@ const ShopByCategory = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
