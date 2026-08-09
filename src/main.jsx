@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { ToastProvider } from './context/ToastContext'
 import { CategoryProvider } from './context/CategoryContext'
+import { TestimonialsProvider } from './context/TestimonialsContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,10 +14,13 @@ createRoot(document.getElementById('root')).render(
       <AuthProvider>
         <CategoryProvider>
           <CartProvider>
-            <App />
+            <TestimonialsProvider>
+              <App />
+            </TestimonialsProvider>
           </CartProvider>
         </CategoryProvider>
       </AuthProvider>
     </ToastProvider>
   </StrictMode>,
 )
+

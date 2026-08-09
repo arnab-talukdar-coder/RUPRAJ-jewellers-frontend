@@ -394,7 +394,7 @@ const PreciousMetalGuide = () => {
             <h2>Need Expert Assistance?</h2>
             <p>Our experienced sales executives and gemologists are available to guide you through your purchase.</p>
             <div className="cta-actions">
-              <a href="https://wa.me/911800000000" className="whatsapp-btn-guide">
+              <a href="https://wa.me/917980791710" className="whatsapp-btn-guide">
                 💬 Chat with our Expert
               </a>
               <a href="/gold-rate" className="gold-rate-btn-guide">

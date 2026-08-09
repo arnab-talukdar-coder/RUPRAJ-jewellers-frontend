@@ -3,13 +3,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import {
     LayoutDashboard, ShoppingBag, List, Package, TrendingUp,
     Plus, Edit, Trash2, CheckCircle, Clock, X, Save, Upload,
-    ImageIcon, RefreshCw, AlertCircle, ChevronRight
+    ImageIcon, RefreshCw, AlertCircle, ChevronRight, Star, MessageSquare
 } from 'lucide-react';
 import apiClient from '../api/apiClient';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useCategories, flattenCategories } from '../context/CategoryContext';
+import { useTestimonials } from '../context/TestimonialsContext';
 import { getImageUrl } from '../api/apiClient';
 import './AdminDashboard.css';
 
@@ -365,6 +366,138 @@ const ProductModal = ({ product, categories, onClose, onSaved }) => {
     );
 };
 
+/* ─── Review Modal (Add / Edit) ───────────────────────────── */
+const ReviewModal = ({ review, onClose, onSaved }) => {
+    const { addReview, updateReview } = useTestimonials();
+    const [form, setForm] = useState({
+        name: review?.name || '',
+        city: review?.city || '',
+        rating: review?.rating || 5,
+        product: review?.product || '',
+        text: review?.text || '',
+        verified: review?.verified !== undefined ? review.verified : true,
+    });
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        try {
+            if (review) {
+                await updateReview(review.id, form);
+            } else {
+                await addReview(form);
+            }
+            onSaved(review ? 'updated' : 'added');
+            onClose();
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="modal-overlay" onClick={onClose}>
+            <div className="modal-box" onClick={e => e.stopPropagation()}>
+                <div className="modal-header">
+                    <h3>{review ? 'Edit Review' : 'Add New Review'}</h3>
+                    <button className="modal-close" onClick={onClose}><X size={20} /></button>
+                </div>
+                <form onSubmit={handleSubmit} className="modal-form">
+                    <div className="form-group">
+                        <label>Customer Name *</label>
+                        <input
+                            type="text"
+                            value={form.name}
+                            onChange={e => setForm({ ...form, name: e.target.value })}
+                            placeholder="e.g. Priya Sharma"
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>City / Location *</label>
+                        <input
+                            type="text"
+                            value={form.city}
+                            onChange={e => setForm({ ...form, city: e.target.value })}
+                            placeholder="e.g. Delhi"
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Rating (1 to 5 Stars) *</label>
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', margin: '6px 0' }}>
+                            {[1, 2, 3, 4, 5].map(star => (
+                                <button
+                                    key={star}
+                                    type="button"
+                                    onClick={() => setForm({ ...form, rating: star })}
+                                    style={{
+                                        background: 'none',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        padding: '2px',
+                                        display: 'flex'
+                                    }}
+                                >
+                                    <Star
+                                        size={24}
+                                        fill={star <= form.rating ? '#d4a017' : 'none'}
+                                        color={star <= form.rating ? '#d4a017' : '#ccc'}
+                                    />
+                                </button>
+                            ))}
+                            <span style={{ marginLeft: '8px', fontWeight: 'bold', color: '#555', fontSize: '14px' }}>
+                                {form.rating} / 5 Stars
+                            </span>
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label>Purchased Product *</label>
+                        <input
+                            type="text"
+                            value={form.product}
+                            onChange={e => setForm({ ...form, product: e.target.value })}
+                            placeholder="e.g. Diamond Solitaire Ring"
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Review Text *</label>
+                        <textarea
+                            value={form.text}
+                            onChange={e => setForm({ ...form, text: e.target.value })}
+                            placeholder="Enter customer review text here..."
+                            rows={4}
+                            required
+                        />
+                    </div>
+                    <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+                        <input
+                            type="checkbox"
+                            id="verified"
+                            checked={form.verified}
+                            onChange={e => setForm({ ...form, verified: e.target.checked })}
+                            style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                        />
+                        <label htmlFor="verified" style={{ margin: 0, cursor: 'pointer', fontSize: '14px', fontWeight: '500' }}>
+                            Mark as Verified Buyer
+                        </label>
+                    </div>
+
+                    <div className="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '20px' }}>
+                        <button type="button" className="btn-cancel" onClick={onClose}>Cancel</button>
+                        <button type="submit" className="add-btn" disabled={loading}>
+                            {loading ? 'Saving...' : (review ? 'Update Review' : 'Add Review')}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+};
+
 /* ─── Main AdminDashboard ───────────────────────────────────── */
 const AdminDashboard = () => {
     const [activeTab, setActiveTab] = useState('dashboard');
@@ -406,7 +539,11 @@ const AdminDashboard = () => {
     const [editCat, setEditCat] = useState(null);
     const [productModal, setProductModal] = useState(false);
     const [editProduct, setEditProduct] = useState(null);
+    const [reviewModal, setReviewModal] = useState(false);
+    const [editReview, setEditReview] = useState(null);
     const [confirm, setConfirm] = useState(null); // { type, id }
+
+    const { reviews, deleteReview } = useTestimonials();
 
     useEffect(() => {
         fetchProducts();
@@ -526,13 +663,22 @@ const AdminDashboard = () => {
         setConfirm(null);
     };
 
-
+    const handleDeleteReview = async (id) => {
+        try {
+            await deleteReview(id);
+            showToast('Review deleted successfully', 'success');
+        } catch (err) {
+            showToast('Failed to delete review', 'error');
+        }
+        setConfirm(null);
+    };
 
     const navItems = [
         { id: 'dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
         { id: 'products', icon: <Package size={20} />, label: 'Products' },
         { id: 'categories', icon: <List size={20} />, label: 'Categories' },
         { id: 'orders', icon: <ShoppingBag size={20} />, label: 'Orders' },
+        { id: 'reviews', icon: <Star size={20} />, label: 'Reviews' },
         { id: 'settings', icon: <TrendingUp size={20} />, label: 'Gold Rate' },
     ];
 
@@ -542,7 +688,11 @@ const AdminDashboard = () => {
             {confirm && (
                 <ConfirmDialog
                     message={`Are you sure you want to delete this ${confirm.type}? This action cannot be undone.`}
-                    onConfirm={() => confirm.type === 'product' ? handleDeleteProduct(confirm.id) : handleDeleteCategory(confirm.id)}
+                    onConfirm={() => {
+                        if (confirm.type === 'product') handleDeleteProduct(confirm.id);
+                        else if (confirm.type === 'category') handleDeleteCategory(confirm.id);
+                        else if (confirm.type === 'review') handleDeleteReview(confirm.id);
+                    }}
                     onCancel={() => setConfirm(null)}
                 />
             )}
@@ -569,6 +719,17 @@ const AdminDashboard = () => {
                     onSaved={async () => {
                         showToast(`Product ${editProduct ? 'updated' : 'added'} successfully!`, 'success');
                         await fetchProducts();
+                    }}
+                />
+            )}
+
+            {/* Review Modal */}
+            {reviewModal && (
+                <ReviewModal
+                    review={editReview}
+                    onClose={() => { setReviewModal(false); setEditReview(null); }}
+                    onSaved={(action) => {
+                        showToast(`Review ${action} successfully!`, 'success');
                     }}
                 />
             )}
@@ -634,11 +795,13 @@ const AdminDashboard = () => {
                                     <span className="stat-label">Total Orders</span>
                                 </div>
                             </div>
-                            <div className="stat-card">
-                                <div className="stat-icon gold"><TrendingUp size={28} /></div>
+                            <div className="stat-card" onClick={() => setActiveTab('reviews')}>
+                                <div className="stat-icon categories" style={{ background: 'rgba(212, 160, 23, 0.15)', color: '#d4a017' }}>
+                                    <Star size={28} />
+                                </div>
                                 <div className="stat-info">
-                                    <span className="stat-value">₹{goldRate?.toLocaleString('en-IN') || '---'}</span>
-                                    <span className="stat-label">Gold Rate / 10g</span>
+                                    <span className="stat-value">{reviews.length}</span>
+                                    <span className="stat-label">Customer Reviews</span>
                                 </div>
                             </div>
                         </div>
@@ -651,6 +814,9 @@ const AdminDashboard = () => {
                                 </button>
                                 <button className="quick-card" onClick={() => setCatModal(true)}>
                                     <Plus size={24} /> Add Category
+                                </button>
+                                <button className="quick-card" onClick={() => { setEditReview(null); setReviewModal(true); }}>
+                                    <Plus size={24} /> Add Review
                                 </button>
                                 <button className="quick-card" onClick={() => setActiveTab('orders')}>
                                     <ShoppingBag size={24} /> View Orders
@@ -828,6 +994,89 @@ const AdminDashboard = () => {
                                                 }
                                             </td>
                                             <td>{new Date(order.createdAt).toLocaleDateString('en-IN')}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
+
+                {/* ── Reviews ── */}
+                {activeTab === 'reviews' && (
+                    <div className="admin-section">
+                        <div className="section-header">
+                            <h2>Manage Customer Reviews <span className="count-badge">{reviews.length}</span></h2>
+                            <button className="add-btn" onClick={() => { setEditReview(null); setReviewModal(true); }}>
+                                <Plus size={18} /> Add Review
+                            </button>
+                        </div>
+                        <div className="admin-table-container">
+                            <table className="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>City</th>
+                                        <th>Rating</th>
+                                        <th>Purchased Product</th>
+                                        <th>Review Content</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {reviews.length === 0 ? (
+                                        <tr><td colSpan={7} className="empty-row">No reviews yet. Click "Add Review" above!</td></tr>
+                                    ) : reviews.map(rev => (
+                                        <tr key={rev.id}>
+                                            <td>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                                    <div style={{
+                                                        width: '32px',
+                                                        height: '32px',
+                                                        borderRadius: '50%',
+                                                        background: 'linear-gradient(135deg, #c20000, #800000)',
+                                                        color: '#fff',
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        fontSize: '13px',
+                                                        fontWeight: 'bold',
+                                                        flexShrink: 0
+                                                    }}>
+                                                        {rev.avatar || (rev.name ? rev.name.charAt(0).toUpperCase() : 'U')}
+                                                    </div>
+                                                    <strong>{rev.name}</strong>
+                                                </div>
+                                            </td>
+                                            <td>📍 {rev.city}</td>
+                                            <td>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#d4a017' }}>
+                                                    <Star size={15} fill="#d4a017" />
+                                                    <span><strong>{rev.rating}</strong>/5</span>
+                                                </div>
+                                            </td>
+                                            <td>{rev.product || '—'}</td>
+                                            <td style={{ maxWidth: '280px', whiteSpace: 'normal' }}>
+                                                <p style={{ margin: 0, fontSize: '13px', color: '#444', lineClamp: 2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                                                    "{rev.text}"
+                                                </p>
+                                            </td>
+                                            <td>
+                                                {rev.verified !== false ? (
+                                                    <span style={{ color: '#2e7d32', fontWeight: 'bold', fontSize: '12px', background: '#e8f5e9', padding: '3px 8px', borderRadius: '12px' }}>✓ Verified</span>
+                                                ) : (
+                                                    <span style={{ color: '#666', fontSize: '12px', background: '#f0f0f0', padding: '3px 8px', borderRadius: '12px' }}>Standard</span>
+                                                )}
+                                            </td>
+                                            <td className="action-col">
+                                                <button className="icon-btn edit" onClick={() => { setEditReview(rev); setReviewModal(true); }} title="Edit">
+                                                    <Edit size={15} />
+                                                </button>
+                                                <button className="icon-btn delete" onClick={() => setConfirm({ type: 'review', id: rev.id })} title="Delete">
+                                                    <Trash2 size={15} />
+                                                </button>
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>

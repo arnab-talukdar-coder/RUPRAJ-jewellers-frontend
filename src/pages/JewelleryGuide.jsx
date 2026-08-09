@@ -456,7 +456,7 @@ const JewelleryGuide = () => {
             <h2>Looking for Style Advice?</h2>
             <p>Our virtual styling team is ready to recommend custom combinations suited for your face cut and occasion.</p>
             <div className="cta-actions">
-              <a href="https://wa.me/911800000000" className="whatsapp-btn-guide">
+              <a href="https://wa.me/917980791710" className="whatsapp-btn-guide">
                 💬 Chat with a Virtual Stylist
               </a>
               <a href="/category/All" className="gold-rate-btn-guide">

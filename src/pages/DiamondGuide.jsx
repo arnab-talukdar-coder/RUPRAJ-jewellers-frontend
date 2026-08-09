@@ -844,7 +844,7 @@ const DiamondGuide = () => {
             <h2>Find Your Perfect Solitaire</h2>
             <p>Our diamond experts can help you select a stone certified by GIA, IGI, or HRD that fits your precise desires.</p>
             <div className="cta-actions">
-              <a href="https://wa.me/911800000000" className="whatsapp-btn-guide">
+              <a href="https://wa.me/917980791710" className="whatsapp-btn-guide">
                 💬 Consult a Diamond Expert
               </a>
               <a href="/category/Diamonds" className="diamond-browse-btn">

@@ -31,6 +31,19 @@ const CategoryPage = () => {
     if (!categoryName) return [];
     const raw = decodeURIComponent(categoryName).trim().toLowerCase();
 
+    // Reserved pseudo-categories that should never fall back to substring matching
+    const reservedNames = [
+      'all', 'jewellery', 'jewelry', 'new arrivals', 'new arrival',
+      'bestsellers', 'best sellers', 'bestseller', 'trending',
+      'gifting', 'gifts', 'gift', 'wedding', 'engagement',
+      'anniversary', 'festivals', 'festival', 'festive',
+      'daily wear', 'daily'
+    ];
+
+    if (reservedNames.includes(raw)) {
+      return [];
+    }
+
     // 1. All exact name matches across metals (e.g. Gold "Baby ring", Silver "baby ring")
     let matches = allCategories.filter(c => c.name?.trim().toLowerCase() === raw);
     if (matches.length > 0) return matches;
@@ -64,7 +77,9 @@ const CategoryPage = () => {
       if (matches.length > 0) return matches;
     }
 
-    // 3. Substring matching fallback
+    // 3. Substring matching fallback (only for search terms > 2 chars)
+    if (raw.length <= 2) return [];
+
     return allCategories.filter(c => {
       const cNorm = c.name?.trim().toLowerCase();
       return cNorm && (cNorm.includes(raw) || raw.includes(cNorm));
@@ -73,9 +88,18 @@ const CategoryPage = () => {
 
   const currentCategory = matchingCategories[0] || null;
   const catIdsArray = matchingCategories.map(c => c.id);
-  const categoryIdsKey = catIdsArray.join(',');
 
-  const activeCategory = currentCategory?.name || categoryName || "Jewellery";
+  const formatTitle = (name) => {
+    if (!name) return 'All Jewellery';
+    const lower = name.trim().toLowerCase();
+    if (lower === 'all') return 'All Jewellery';
+    if (lower === 'new arrivals' || lower === 'new arrival') return 'New Arrivals';
+    if (lower === 'bestsellers' || lower === 'bestseller') return 'Bestsellers';
+    if (lower === 'gifting' || lower === 'gifts') return 'Gifting Collection';
+    return name;
+  };
+
+  const activeCategory = currentCategory?.name ? currentCategory.name : formatTitle(categoryName);
 
   const fetchCategoryProducts = async ({ queryKey }) => {
     const [, catName, catIds, currentPage] = queryKey;

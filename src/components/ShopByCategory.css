@@ -5,18 +5,18 @@
 ══════════════════════════════════════ */
 
 .sbc-section {
-  padding: 72px 0;
+  padding: 40px 0;
   background: #fff;
 }
 
 @media (max-width: 768px) {
-  .sbc-section { padding: 48px 0; }
+  .sbc-section { padding: 28px 0; }
 }
 
 /* ── Header ── */
 .sbc-header {
   text-align: center;
-  margin-bottom: 42px;
+  margin-bottom: 24px;
 }
 
 .sbc-title {
@@ -238,18 +238,19 @@
   }
 }
 
-/* ── Categories Modal ── */
+/* ── Categories Modal (Luxury Catalogue Overlay) ── */
 .sbc-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  z-index: 9999;
+  background: rgba(18, 10, 10, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  animation: fadeIn 0.25s ease-out;
+  padding: 24px 20px;
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes fadeIn {
@@ -260,60 +261,204 @@
 .sbc-modal-content {
   background: #ffffff;
   width: 100%;
-  max-width: 900px;
-  max-height: 85vh;
+  max-width: 960px;
+  max-height: 88vh;
   border-radius: 24px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(184, 134, 11, 0.1);
-  border: 1px solid rgba(184, 134, 11, 0.2);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.3);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* Modal Header */
 .sbc-modal-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  padding: 24px 32px;
-  border-bottom: 1px solid #f2ece2;
-  background: #fffbf5;
+  padding: 24px 32px 18px;
+  background: linear-gradient(135deg, #fffcf7 0%, #fff8ee 100%);
+  border-bottom: 1px solid #f2e7d5;
+  position: relative;
 }
 
-.sbc-modal-header h3 {
+.sbc-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #b8860b;
+  margin-bottom: 4px;
+}
+
+.sparkle-icon {
+  color: #d4af37;
+}
+
+.sbc-modal-title-group h3 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.4rem;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
   font-weight: 800;
-  color: #c20000;
+  color: #8b0000;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.sbc-modal-subtitle {
+  font-size: 0.88rem;
+  color: #666;
   margin: 0;
 }
 
 .sbc-modal-close {
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: #888;
+  background: #f5ebe6;
+  border: 1px solid #ead3cb;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
   cursor: pointer;
-  line-height: 1;
-  transition: color 0.2s;
-  padding: 0;
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+  margin-left: 16px;
 }
 
 .sbc-modal-close:hover {
-  color: #c20000;
+  background: #c20000;
+  border-color: #c20000;
+  color: #ffffff;
+  transform: rotate(90deg);
 }
 
+/* Modal Toolbar: Search & Category Tabs */
+.sbc-modal-toolbar {
+  padding: 16px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0e6d6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sbc-modal-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sbc-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #b8860b;
+  pointer-events: none;
+}
+
+.sbc-modal-search-box input {
+  width: 100%;
+  padding: 12px 40px 12px 44px;
+  font-size: 0.92rem;
+  border: 1.5px solid #e6d7b8;
+  border-radius: 12px;
+  background: #fffdfa;
+  color: #222;
+  outline: none;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.sbc-modal-search-box input:focus {
+  border-color: #c20000;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(194, 0, 0, 0.08);
+}
+
+.sbc-search-clear {
+  position: absolute;
+  right: 12px;
+  background: #eee;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sbc-search-clear:hover {
+  background: #c20000;
+  color: #fff;
+}
+
+/* Tabs */
+.sbc-modal-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.sbc-modal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sbc-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid #e2d4b7;
+  background: #fffdfa;
+  color: #555;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sbc-tab-btn:hover {
+  border-color: #c20000;
+  color: #c20000;
+  background: #fff8f8;
+}
+
+.sbc-tab-btn.active {
+  background: linear-gradient(135deg, #a30000 0%, #c20000 100%);
+  border-color: #a30000;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(194, 0, 0, 0.25);
+}
+
+/* Modal Body & Sections */
 .sbc-modal-body {
-  padding: 32px;
+  padding: 28px 32px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
+  flex-grow: 1;
+  background: #faf8f5;
 }
 
 .sbc-modal-section {
@@ -322,111 +467,295 @@
   gap: 16px;
 }
 
+.sbc-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ecd8ab;
+}
+
+.section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c20000;
+}
+
 .sbc-modal-section-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #1a1a1a;
-  border-bottom: 2px solid #e8d9b0;
-  padding-bottom: 8px;
   margin: 0;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
+}
+
+.section-badge {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #8b0000;
+  background: #f7e9e3;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid #eed0c5;
 }
 
 .sbc-modal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
 }
 
+/* Modal Cards - 100% Equal Fixed Height (175px) for ALL Cards */
 .sbc-modal-card {
-  background: #fffbf5;
-  border: 1px solid #f0e8d5;
+  background: #ffffff;
+  border: 1.5px solid #eae1d1;
   border-radius: 16px;
   overflow: hidden;
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
+  height: 175px; /* EXACT SAME HEIGHT FOR EVERY SINGLE CARD */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .sbc-modal-card:hover {
   border-color: #c20000;
-  box-shadow: 0 6px 18px rgba(194, 0, 0, 0.06);
+  box-shadow: 0 8px 22px rgba(194, 0, 0, 0.12);
+  transform: translateY(-2px);
 }
 
-.sbc-modal-card-header {
+/* Card Top Header (Fixed Height 50px) */
+.sbc-modal-card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 18px;
-  border-bottom: 1px solid rgba(240, 232, 213, 0.5);
+  gap: 10px;
+  padding: 0 16px;
+  height: 50px;
+  background: linear-gradient(135deg, #ffffff 0%, #fffdfa 100%);
+  border-bottom: 1px solid #f2e9d8;
   cursor: pointer;
-  background: #fffdfa;
-  transition: all 0.2s;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
 }
 
-.sbc-modal-card-header:hover {
-  background: #c20000;
-  color: #ffffff;
+.sbc-modal-card-top:hover {
+  background: #fff7f7;
 }
 
-.sbc-modal-card-header .tile-icon {
+.sbc-card-icon {
   font-size: 0.85rem;
   color: #b8860b;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
-.sbc-modal-card-header:hover .tile-icon {
-  color: #ffffff;
+.sbc-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-grow: 1;
+  min-width: 0;
 }
 
-.sbc-modal-card-header .tile-name {
-  font-size: 0.92rem;
+.sbc-card-title {
+  font-size: 0.98rem;
   font-weight: 700;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
 }
 
-.sbc-modal-card-header .arrow-right {
-  margin-left: auto;
-  font-weight: bold;
-  opacity: 0;
-  transform: translateX(-5px);
-  transition: all 0.2s ease;
+.sbc-modal-card-top:hover .sbc-card-title {
+  color: #c20000;
 }
 
-.sbc-modal-card-header:hover .arrow-right {
-  opacity: 1;
-  transform: translateX(0);
+.sbc-card-subcount {
+  font-size: 0.74rem;
+  color: #888888;
 }
 
+.sbc-card-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f7efe4;
+  color: #b8860b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+}
+
+.sbc-modal-card-top:hover .sbc-card-arrow {
+  background: #c20000;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Sub-category Body Area (Fixed Height 125px with Smooth Scroll) */
 .sbc-modal-card-links {
-  padding: 12px 18px;
+  padding: 12px 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  background: #ffffff;
-  flex-grow: 1;
+  gap: 6px;
+  background: #faf7f2;
+  height: 125px; /* Fixed Body Height */
+  overflow-y: auto;
+  align-content: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: #c20000 #f2e9d8;
 }
 
-.sbc-modal-sub-link {
-  font-size: 0.82rem;
-  color: #555;
-  background: #fdfaf5;
-  border: 1px solid #ebdcb9;
-  border-radius: 6px;
-  padding: 4px 8px;
+.sbc-modal-card-links::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sbc-modal-card-links::-webkit-scrollbar-track {
+  background: #f2e9d8;
+  border-radius: 4px;
+}
+
+.sbc-modal-card-links::-webkit-scrollbar-thumb {
+  background: #c20000;
+  border-radius: 4px;
+}
+
+.sbc-modal-sub-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #e4d8c1;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
+  white-space: nowrap;
 }
 
-.sbc-modal-sub-link:hover {
+.sbc-modal-sub-chip.primary-chip {
+  background: #fff5f5;
+  border-color: #eecbc4;
+  color: #c20000;
+  margin-top: 4px;
+}
+
+.sbc-modal-sub-chip.primary-chip:hover {
   background: #c20000;
-  border-color: #c20000;
   color: #ffffff;
 }
 
-@media (max-width: 640px) {
-  .sbc-modal-header { padding: 18px 24px; }
-  .sbc-modal-body { padding: 20px; gap: 20px; }
-  .sbc-modal-grid { grid-template-columns: 1fr; gap: 12px; }
-  .sbc-modal-card-header { padding: 12px 14px; }
+.chip-bullet {
+  color: #c20000;
+  font-size: 0.75rem;
+  line-height: 1;
+  transition: color 0.2s ease;
 }
+
+.sbc-modal-sub-chip:hover {
+  background: #c20000;
+  border-color: #c20000;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(194, 0, 0, 0.2);
+}
+
+.sbc-modal-sub-chip:hover .chip-bullet {
+  color: #ffffff;
+}
+
+.sbc-modal-sub-chip:hover .chip-bullet {
+  color: #ffffff;
+}
+
+/* Empty State */
+.sbc-modal-empty {
+  text-align: center;
+  padding: 48px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sbc-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 4px;
+}
+
+.sbc-modal-empty h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  color: #222;
+  margin: 0;
+}
+
+.sbc-modal-empty p {
+  color: #777;
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.sbc-reset-btn {
+  margin-top: 8px;
+  padding: 8px 20px;
+  background: #c20000;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.sbc-reset-btn:hover {
+  opacity: 0.9;
+}
+
+/* Modal Mobile Responsive */
+@media (max-width: 640px) {
+  .sbc-modal-overlay {
+    padding: 12px;
+  }
+
+  .sbc-modal-content {
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+
+  .sbc-modal-header {
+    padding: 18px 20px 14px;
+  }
+
+  .sbc-modal-toolbar {
+    padding: 12px 20px;
+  }
+
+  .sbc-modal-body {
+    padding: 18px 20px;
+    gap: 24px;
+  }
+
+  .sbc-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .sbc-card-thumb-wrap {
+    width: 42px;
+    height: 42px;
+  }
+}
+

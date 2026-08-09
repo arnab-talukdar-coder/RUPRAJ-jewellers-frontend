@@ -35,7 +35,7 @@ const VisitStore = () => {
           <button className="vs-btn-primary" onClick={() => navigate('/category/All')}>
             Shop Online Instead
           </button>
-          <a href="tel:+911800000000" className="vs-btn-outline">
+          <a href="tel:+917980791710" className="vs-btn-outline">
             📞 Call Us
           </a>
         </div>
