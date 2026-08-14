@@ -65,7 +65,7 @@ const Header = () => {
     const [subSearch, setSubSearch] = useState('');
     const [openMobileCategory, setOpenMobileCategory] = useState(null);
     const { user, logout, isAdmin } = useAuth();
-    const { goldRate, goldRates, getGoldRateForPurity, cart, isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen } = useCart();
+    const { goldRate, goldRates, getGoldRateForPurity, cart, wishlist, isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen } = useCart();
     const { categoryTree } = useCategories();
     const [isTouch, setIsTouch] = useState(false);
     const navigate = useNavigate();
@@ -193,6 +193,7 @@ const Header = () => {
                     <button className="action-btn" aria-label="Store"><Store size={22} /></button>
                     <button className="action-btn" aria-label="Wishlist" onClick={() => user ? navigate('/wishlist') : setIsAuthOpen(true)}>
                         <Heart size={22} />
+                        {wishlist?.length > 0 && <span className="badge">{wishlist.length}</span>}
                     </button>
                     <button className="action-btn cart-btn" aria-label="Cart" onClick={() => user ? setIsCartOpen(true) : setIsAuthOpen(true)}>
                         <ShoppingBag size={22} />

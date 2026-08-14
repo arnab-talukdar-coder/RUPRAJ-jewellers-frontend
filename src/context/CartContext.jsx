@@ -163,31 +163,70 @@ export const CartProvider = ({ children }) => {
             setIsAuthOpen(true);
             return;
         }
+        const pidStr = String(productId);
+        // Optimistic addition
+        setWishlist(prev => {
+            const exists = prev.some(w => 
+                String(w.productId) === pidStr || 
+                String(w.product?.id) === pidStr || 
+                String(w.id) === pidStr
+            );
+            if (exists) return prev;
+            return [...prev, { productId, id: productId, product: { id: productId } }];
+        });
+
         try {
-            const response = await apiClient.post('/wishlist', { productId });
+            await apiClient.post('/wishlist', { productId });
             await fetchWishlist();
-            return response.data;
         } catch (error) {
-            console.error('Add to wishlist failed:', error?.response?.data?.message || error.message);
-            throw error;
+            console.warn('Backend add to wishlist warning:', error?.response?.data?.message || error.message);
         }
     };
 
     const removeFromWishlist = async (productId) => {
         if (!user) return;
+        const pidStr = String(productId);
+
+        // Find existing item in wishlist state to get its primary key (w.id)
+        const targetItem = wishlist.find(w => 
+            String(w.productId) === pidStr || 
+            String(w.product?.id) === pidStr || 
+            String(w.id) === pidStr
+        );
+
+        // Record ID (e.g. wishlist row ID) vs Product ID
+        const deleteId = targetItem?.id || productId;
+
+        // Optimistically remove from state immediately
+        setWishlist(prev => prev.filter(w => 
+            String(w.productId) !== pidStr &&
+            String(w.product?.id) !== pidStr &&
+            String(w.id) !== pidStr &&
+            String(w.id) !== String(deleteId)
+        ));
+
         try {
-            await apiClient.delete(`/wishlist/${productId}`);
-            setWishlist(prev => prev.filter(w => (w.productId || w.product?.id || w.id) !== productId));
-            await fetchWishlist();
+            try {
+                await apiClient.delete(`/wishlist/${deleteId}`);
+            } catch (err) {
+                if (String(deleteId) !== pidStr) {
+                    await apiClient.delete(`/wishlist/${productId}`).catch(() => {});
+                }
+            }
         } catch (error) {
             console.error('Remove from wishlist failed:', error?.response?.data?.message || error.message);
-            throw error;
+            await fetchWishlist();
         }
     };
 
     const isInWishlist = useCallback((productId) => {
         if (!wishlist || !productId) return false;
-        return wishlist.some(w => String(w.productId || w.product?.id || w.id) === String(productId));
+        const pidStr = String(productId);
+        return wishlist.some(w => 
+            String(w.productId) === pidStr || 
+            String(w.product?.id) === pidStr || 
+            String(w.id) === pidStr
+        );
     }, [wishlist]);
 
     const toggleWishlist = async (productId) => {
